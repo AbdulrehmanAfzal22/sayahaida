@@ -3,22 +3,21 @@ import Counters from "../../sections/counters/counters";
 import Coast from "../../sections/coast/coast";
 import CTA from "../../sections/cta/cta";
 import Testimonials from "../../sections/testimonials/testimonials";
-import MetricsSection from "../../sections/metricssection/metricssection";
 import Pricing from "../../sections/pricing/pricing";
-import FAQ from "../../sections/faq/faq";
-import Contact from "../../sections/contact/contact";
+import Contact from "../../sections/contactpage/contactpage";
+import HoldingsRegister from "../../sections/holdingsregister/holdingsregister";
 
-function Home() {
+
+const Home = () => {
   return (
     <>
       <AIFeatures />
       <Counters />
       <Coast />
+      <HoldingsRegister />
       <CTA />
       <Testimonials />
-      {/*<MetricsSection />
-      <Pricing />
-      <FAQ />
+      {/*<Pricing />
       <Contact />*/}
     </>
   );

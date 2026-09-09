@@ -10,12 +10,12 @@ function Software() {
     <div className="marquee-root">
       <div className="marquee-row">
         <div className="marquee-track marquee-track-left">
-         {row.map((item, i) => (
-  <React.Fragment key={`r-${i}`}>
-    <span className="marquee-item">{item}</span>
-    <span className="marquee-dot"></span>
-  </React.Fragment>
-))}
+          {row.map((item, i) => (
+            <React.Fragment key={`r-${i}`}>
+              <span className="marquee-item">{item}</span>
+              <span className="marquee-dot"></span>
+            </React.Fragment>
+          ))}
         </div>
       </div>
     </div>

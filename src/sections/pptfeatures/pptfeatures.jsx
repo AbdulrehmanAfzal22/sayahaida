@@ -1,89 +1,262 @@
-import React from "react";
+import React, { useRef } from "react";
+import {
+  motion,
+  useMotionValue,
+  useSpring,
+} from "framer-motion";
 import "./style.css";
-import { images } from "../../assets/images"; // apne project ke hisaab se path adjust kar lein
+import { images } from "../../assets/images";
+
+const container = {
+  hidden: {},
+  show: {
+    transition: {
+      staggerChildren: 0.18,
+      delayChildren: 0.1,
+    },
+  },
+};
+
+const riseIn = {
+  hidden: {
+    opacity: 0,
+    y: 24,
+  },
+
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.7,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
+function Portrait({ src, alt }) {
+  const ref = useRef(null);
+
+  const rotateX = useSpring(useMotionValue(0), {
+    stiffness: 120,
+    damping: 14,
+  });
+
+  const rotateY = useSpring(useMotionValue(0), {
+    stiffness: 120,
+    damping: 14,
+  });
+
+  function handleMove(e) {
+    if (!ref.current) return;
+
+    const rect = ref.current.getBoundingClientRect();
+
+    const px =
+      (e.clientX - rect.left) / rect.width - 0.5;
+
+    const py =
+      (e.clientY - rect.top) / rect.height - 0.5;
+
+    rotateY.set(px * 14);
+    rotateX.set(py * -14);
+  }
+
+  function handleLeave() {
+    rotateX.set(0);
+    rotateY.set(0);
+  }
+
+  return (
+    <motion.div
+      className="about-portrait"
+      ref={ref}
+      onMouseMove={handleMove}
+      onMouseLeave={handleLeave}
+      style={{
+        rotateX,
+        rotateY,
+      }}
+    >
+      <img src={src} alt={alt} />
+    </motion.div>
+  );
+}
 
 function PPTFeatures() {
   return (
-    <section id="features" className="about-root">
-      <div className="about-inner">
+    <section id="about" className="about-root">
 
-        {/* Header */}
-        <div className="about-header">
-          <div className="about-header-title">
-            <span className="about-eyebrow">AI Accounting &amp; Automation Expert</span>
-            <h1>About Us</h1>
-          </div>
-
-          <div className="about-header-right">
-            <p className="about-lead">
-              A leadership practice built on governance, clarity, and
-              responsible AI adoption.
-            </p>
-            <div className="about-header-copy">
-              <p>
-                With advanced executive education in AI, digital
-                transformation, and responsible automation from Oxford,
-                Harvard, London Business School, and Cambridge, I help
-                leaders navigate the next era of business transformation. I
-                combine this with deep expertise in finance, governance,
-                and risk to guide CEOs and organizations on high-impact,
-                strategic AI adoption.
-              </p>
-              <p>
-                I am an AI Business Leader and Governance Specialist with a
-                decade of experience advising organizations on financial
-                management, compliance, and strategic transformation
-                across KSA, UAE, USA, and Pakistan.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Banner — using your existing Hero/About image */}
-        <div className="about-banner">
-          <img src={images.bg} alt="Audit, Tax, Financial & AI Advisory" />
-        </div>
-
-        {/* Portrait + detailed bio */}
-        <div className="about-bio">
-          <div className="about-bio-photo">
-            <img src={images.ab} alt="Khadija Mubarik" />
-          </div>
-
-          <div className="about-bio-copy">
-            <p>
-              After years leading audit, assurance, and corporate advisory
-              engagements, I now help businesses transition confidently into
-              the AI-driven economy — bridging financial governance with
-              enterprise AI to strengthen compliance, boost efficiency, and
-              unlock new value through intelligent automation.
-            </p>
-
-            <p><strong>My focus areas include:</strong></p>
-            <ul className="about-focus-list">
-              <li>AI-driven business transformation</li>
-              <li>Governance, compliance &amp; risk in the age of AI</li>
-              <li>Intelligent automation for finance &amp; operations</li>
-              <li>Enterprise decision systems &amp; executive workflows</li>
-              <li>Ethical AI and responsible automation frameworks</li>
-            </ul>
-
-            <p>
-              I'm Co-Founder of <strong>YESAYA</strong>, building
-              enterprise-grade AI solutions for CEOs, financial
-              institutions, healthcare providers, and educational
-              organizations across the MENA region.
-            </p>
-
-            <p>
-              AI is not just a technological shift — it's a leadership
-              shift. Let's connect if you're exploring AI adoption or
-              preparing your organization for what's next.
-            </p>
-          </div>
-        </div>
-
+      {/* =====================================
+          LARGE BACKGROUND OUTLINE
+      ====================================== */}
+      <div
+        className="about-watermark"
+        aria-hidden="true"
+      >
+        ABOUT
       </div>
+
+      {/* =====================================
+          HEADING
+      ====================================== */}
+      <motion.div
+        className="about-inner about-heading-area"
+        variants={container}
+        initial="hidden"
+        whileInView="show"
+        viewport={{
+          once: true,
+          amount: 0.3,
+        }}
+      >
+
+        {/* ABOUT US */}
+        <motion.div
+          className="about-eyebrow"
+          variants={riseIn}
+        >
+          <i />
+          <span>ABOUT US</span>
+          <i />
+        </motion.div>
+
+        {/* MAIN HEADING */}
+        <motion.h1
+          className="about-headline"
+          variants={riseIn}
+        >
+          Leading AI with
+          <br className="about-headline-break" />
+
+          <span className="accent">
+            governance.
+          </span>
+        </motion.h1>
+
+      </motion.div>
+
+      {/* =====================================
+          PORTRAIT
+      ====================================== */}
+      <motion.div
+        className="about-inner about-portrait-layer"
+        initial={{
+          opacity: 0,
+          y: 90,
+          scale: 0.85,
+        }}
+        whileInView={{
+          opacity: 1,
+          y: 0,
+          scale: 1,
+        }}
+        viewport={{
+          once: true,
+          amount: 0.4,
+        }}
+        transition={{
+          duration: 0.9,
+          ease: [0.22, 1, 0.36, 1],
+        }}
+      >
+
+        <div className="about-portrait-wrap">
+
+          <Portrait
+            src={images.about}
+            alt="Khadija Mubarik"
+          />
+
+        </div>
+
+        {/* CAPTION */}
+        <motion.p
+          className="about-caption"
+          initial={{
+            opacity: 0,
+            y: 16,
+          }}
+          whileInView={{
+            opacity: 1,
+            y: 0,
+          }}
+          viewport={{
+            once: true,
+            amount: 0.6,
+          }}
+          transition={{
+            duration: 0.6,
+            delay: 0.2,
+            ease: [0.22, 1, 0.36, 1],
+          }}
+        >
+          KHADIJA MUBARIK
+
+          <span className="sep">
+            —
+          </span>
+
+          <span className="role">
+            FOUNDER, YESAYA
+          </span>
+        </motion.p>
+
+      </motion.div>
+
+      {/* =====================================
+          BIO
+      ====================================== */}
+      <motion.div
+        className="about-inner about-bio"
+        initial={{
+          opacity: 0,
+          y: 24,
+        }}
+        whileInView={{
+          opacity: 1,
+          y: 0,
+        }}
+        viewport={{
+          once: true,
+          amount: 0.3,
+        }}
+        transition={{
+          duration: 0.7,
+          ease: [0.22, 1, 0.36, 1],
+        }}
+      >
+
+        <p className="about-bio-copy">
+          A decade advising CEOs across KSA,
+          UAE, USA, and Pakistan on finance,
+          compliance, and AI adoption — now
+          Co-Founder of{" "}
+          <strong>YESAYA</strong>, bridging
+          governance with enterprise AI.
+        </p>
+
+        <ul className="about-tags">
+
+          <li>
+            AI Transformation
+          </li>
+
+          <li>
+            Governance &amp; Risk
+          </li>
+
+          <li>
+            Automation
+          </li>
+
+          <li>
+            Enterprise AI
+          </li>
+
+        </ul>
+
+      </motion.div>
+
     </section>
   );
 }

@@ -1,4 +1,6 @@
 import React from "react";
+import { motion } from "framer-motion";
+import { useNavigate } from "react-router-dom";
 import "./style.css";
 
 /** 
@@ -16,6 +18,8 @@ export function Button({
   className = "",
   ...rest
 }) {
+  const navigate = useNavigate();
+  const handleClick = onClick || (() => navigate("/contact"));
   const variantClass = {
     submit: "btn-submit",
     pricing: `btn-pricing ${featured ? "btn-pricing-featured" : ""}`,
@@ -29,7 +33,7 @@ export function Button({
     <button
       type={type}
       className={`btn ${variantClass} ${className}`}
-      onClick={onClick}
+      onClick={handleClick}
       {...rest}
     >
       {icon && iconPosition === "left" && <span className="btn-icon">{icon}</span>}
@@ -148,3 +152,23 @@ export function NewsletterButton({ onClick, type = "button" }) {
     </button>
   );
 }
+
+export const MotionButton = React.forwardRef(function MotionButton(
+  { children, className = "", type = "button", onClick, ...rest },
+  ref,
+) {
+  const navigate = useNavigate();
+  const handleClick = onClick || (() => navigate("/contact"));
+
+  return (
+    <motion.button
+      ref={ref}
+      type={type}
+      className={`btn ${className}`}
+      onClick={handleClick}
+      {...rest}
+    >
+      {children}
+    </motion.button>
+  );
+});

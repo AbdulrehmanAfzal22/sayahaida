@@ -1,13 +1,13 @@
 .profileHeroSection {
-  --color-accent: #6C5CE7;
-  --color-accent-dark: #4B3FD1;
+  --color-accent: var(--color-accent-violet);
+  --color-accent-dark: var(--color-accent-violet-dark);
   --color-text-dark: #1B1345;
   position: relative;
   width: 100%;
   padding: 80px 60px 60px;
   box-sizing: border-box;
   overflow: hidden;
-  background: #ffffff;
+  background: var(--color-white);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -46,7 +46,7 @@
   font-size: 76px;
   font-weight: 600;
   line-height: 1.05;
-  background: linear-gradient(90deg, #1B1345 0%, #6C5CE7 100%);
+ background: linear-gradient(90deg, #164a4c 0%, #0b3335 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

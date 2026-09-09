@@ -19,7 +19,7 @@
 .nh-cursor-dot{
   width: 10px;
   height: 10px;
-  background: #8b5cf6;
+  background: var(--color-accent-header);
   box-shadow: 0 0 8px rgba(139,92,246,0.9);
   transition: opacity 0.2s ease;
 }
@@ -27,7 +27,7 @@
 .nh-cursor-ring{
   width: 56px;
   height: 56px;
-  border: 1.5px solid #8b5cf6;
+  border: 1.5px solid var(--color-header-accent);
   filter: drop-shadow(0 0 6px rgba(139,92,246,0.6));
   transition: width 0.25s ease, height 0.25s ease, border-color 0.25s ease, background 0.25s ease;
 }

@@ -23,7 +23,7 @@
 
 .btn-submit:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 20px rgba(91, 55, 101, 0.25);
+  box-shadow: 0 10px 20px var(--color-shadow-deep);
 }
 
 .btn-submit .btn-arrow {
@@ -87,7 +87,7 @@
 }
 
 .btn-marquee:hover {
-  background-color: #fcf6fc;
+  background-color: var(--color-button-hover-bg);
   transform: translateY(-2px);
   box-shadow: 0 15px 25px var(--color-shadow-black-strong);
 }
@@ -226,7 +226,7 @@
 }
 
 .btn-get-started:hover {
-  background: #4a2c52;
+  background: var(--color-primary-dark);
   transform: translateY(-1px);
 }
 
@@ -244,7 +244,7 @@
 }
 
 .btn-nav:hover {
-  color: #7e3892;
+  color: var(--color-primary-hover);
 }
 
 .btn-nav:focus-visible {

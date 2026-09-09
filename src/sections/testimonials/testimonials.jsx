@@ -3,7 +3,8 @@ import { AnimatePresence, motion } from "framer-motion";
 import { gsap } from "gsap";
 import { FaStar, FaRegStar, FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import "./style.css";
-import { testimonials } from "../../data/data";
+import { MotionButton } from "../../components/button/button";
+import { sparklePositions, testimonials } from "../../data/data";
 
 
 const cardVariants = {
@@ -25,15 +26,6 @@ const cardVariants = {
 };
 
 // Sparkle dot positions scattered around the button (x, y, size, delay)
-const sparklePositions = [
-  { x: -22, y: -18, size: 4, delay: 0 },
-  { x: 20, y: -22, size: 3, delay: 0.05 },
-  { x: -26, y: 14, size: 3, delay: 0.1 },
-  { x: 24, y: 18, size: 4, delay: 0.08 },
-  { x: 0, y: -28, size: 3, delay: 0.15 },
-  { x: -8, y: 26, size: 3, delay: 0.12 },
-];
-
 // Reusable arrow button with framer-motion sparkle hover + GSAP click ripple
 function ArrowButton({ onClick, className, ariaLabel, children }) {
   const rippleRef = useRef(null);
@@ -76,7 +68,7 @@ function ArrowButton({ onClick, className, ariaLabel, children }) {
           ))}
       </AnimatePresence>
 
-      <motion.button
+      <MotionButton
         className={className}
         onClick={handleClick}
         aria-label={ariaLabel}
@@ -86,7 +78,7 @@ function ArrowButton({ onClick, className, ariaLabel, children }) {
       >
         <span className="tc-ripple" ref={rippleRef} />
         {children}
-      </motion.button>
+      </MotionButton>
     </div>
   );
 }

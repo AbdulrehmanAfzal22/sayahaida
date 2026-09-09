@@ -9,8 +9,8 @@ function Features() {
         <>
             <ClientLogos />
             <Software />
-            <ProfileHero />
             <Services />
+             <ProfileHero />
             <Competitor />
         </>
     );

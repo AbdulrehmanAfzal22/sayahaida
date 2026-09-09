@@ -5,6 +5,8 @@
   margin-top: -70px;
   box-sizing: border-box;
   background: var(--color-bg-white);
+  position: relative;
+  overflow: hidden;
 }
 
 .acc-root *{
@@ -13,24 +15,40 @@
 }
 
 .acc-eyebrow{
-  font-family: var(--font-mono);
-  font-size: 12px;
+  font-family: var(--font-georgia);
+  font-size: 14px;
   letter-spacing: 3px;
   text-transform: uppercase;
-  color: var(--color-acc-eyebrow);
-  margin: 0 0 14px;
+  color: var(--color-accreditation-gold);
+  margin: 0 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  font-weight: 500;
+}
+
+.acc-eyebrow::before,
+.acc-eyebrow::after{
+  content: "";
+  width: 40px;
+  height: 1px;
+  background: var(--color-accreditation-gold);
 }
 
 .acc-heading{
-  font-family: var(--font-serif);
-  font-weight: 500;
-  font-size: clamp(24px, 3.6vw, 34px);
-  color: var(--color-text-dark);
-  max-width: 650px;
+  font-family: var(--font-georgia);
+  font-weight: 400;
+  font-size: clamp(36px, 5vw, 53px);
+  color: var(--color-text-charcoal);
+  max-width: 750px;
   margin: 0 auto 15px;
-  line-height: 1.3;
+  line-height: 1.25;
 }
 
+.acc-heading-accent{
+  color: var(--color-accreditation-gold);
+}
 .acc-underline{
   width: 60px;
   height: 3px;
@@ -39,142 +57,181 @@
   margin: 0 auto 20px;
 }
 
-/* ---- Sticky deck-of-cards stage ---- */
-
-.acc-scroll-wrap{
+.acc-stage-wrap{
   position: relative;
-}
-
-.acc-sticky{
-  position: sticky;
-  top: 0;
   height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
+  margin-top: -115px;
   justify-content: center;
+  overflow: hidden;
+}
+
+/* big faded number sitting behind the card stack */
+.acc-bg-number{
+  position: absolute;
+  left: -1%;
+  top: 50%;
+  transform: translateY(-52%);
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(140px, 18vw, 260px);
+  line-height: 1;
+  color: var(--color-text-dark);
+  opacity: 0.06;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+  animation: acc-num-in 0.6s ease;
+}
+
+.acc-header-group{
+  margin-top: 60px;
+}
+
+@keyframes acc-num-in{
+  from{ opacity: 0; transform: translateY(-46%); }
+  to{ opacity: 0.06; transform: translateY(-52%); }
 }
 
 .acc-card-stage{
   position: relative;
-  transition: width 0.4s ease;
+  width: min(400px, 70vw);   /* pehle: min(460px, 84vw) */
+  height: min(450px, 54vh);  /* pehle: min(520px, 66vh) */
+  margin-left: 350px;
+  z-index: 1;
 }
 
 .acc-card{
   position: absolute;
   inset: 0;
-  background: var(--color-bg-white);
-  border: 1px solid var(--color-border-medium);
-  border-radius: 18px;
+  border-radius: 20px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
+  padding: 22px 24px 26px;
+  color: var(--color-bg-white);
+  text-align: left;
+  transform-origin: 50% 60%;
 
-  transition: opacity 0.55s ease, transform 0.55s ease, box-shadow 0.55s ease;
+  transition: opacity 0.12s linear;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.18);
+  will-change: transform, opacity;
 }
 
-/* card currently in front */
 .acc-card.is-active{
-  opacity: 1;
-  transform: translateY(0) scale(1);
-  z-index: 4;
-  box-shadow: 0 20px 45px var(--color-shadow-heavy);
+  box-shadow: 0 25px 50px rgba(0,0,0,0.28);
 }
 
-/* peeking stack behind the active card, like a deck */
-.acc-card.is-next{
-  opacity: 1;
-  transform: translateY(14px) scale(0.95);
-  z-index: 3;
-  box-shadow: 0 10px 25px var(--color-shadow-heavy);
-}
-
-.acc-card.is-next2{
-  opacity: 0.55;
-  transform: translateY(26px) scale(0.90);
-  z-index: 2;
-  box-shadow: none;
-}
-
-/* card that has already been "used" - slides up and away */
-.acc-card.is-past{
-  opacity: 0;
-  transform: translateY(-60px) scale(0.97);
-  z-index: 1;
-}
-
-/* far future cards, fully hidden below */
-.acc-card.is-hidden{
-  opacity: 0;
-  transform: translateY(40px) scale(0.88);
-  z-index: 0;
-}
-
-.acc-image-wrap{
+.acc-card-img{
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: 65%;
-  overflow: hidden;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+
+.acc-card-overlay{
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    to top,
+    rgba(0,0,0,0.82) 0%,
+    rgba(0,0,0,0.45) 38%,
+    rgba(0,0,0,0.05) 62%,
+    rgba(0,0,0,0.15) 100%
+  );
+}
+
+.acc-card-top{
   display: flex;
   align-items: center;
-  justify-content: center;
-  background: transparent;
+  justify-content: space-between;
+  font-family: var(--font-plex-mono);
 }
 
-.acc-image{
-  width: auto;
-  height: 100%;
-  max-width: 100%;
-  object-fit: contain;   /* natural ratio, stretch nahi hogi */
-  display: block;
+.acc-card-index{
+  font-size: 12px;
+  letter-spacing: 1px;
+  opacity: 0.85;
 }
 
-/* text sits right below the image, inside the same box */
-.acc-card-body{
-  flex: 1;
-  padding: 18px 22px;
+.acc-card-tag{
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.acc-card-bottom{
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  border-left: 4px solid transparent;
-  text-align: left;
-  background: transparent;
-}
-
-.acc-card.is-active .acc-card-body{
-  border-left-color: var(--color-primary);
+  gap: 6px;
 }
 
 .acc-name{
   font-family: var(--font-serif);
-  font-size: 17px;
   font-weight: 600;
-  color: var(--color-text-dark);
-  margin: 0 0 6px;
-  line-height: 1.3;
-  background: transparent;
+  font-size: clamp(24px, 3vw, 30px);
+  margin: 0;
+  line-height: 1.15;
 }
 
 .acc-program{
-  font-size: 12.5px;
-  color: var(--color-program-text);
-  line-height: 1.55;
-  margin: 0 0 6px;
-  background: transparent;
+  font-size: 12px;
+  opacity: 0.85;
+  margin: 0;
 }
 
 .acc-description{
-  font-size: 12px;
-  color: var(--color-text-body);
+  font-size: 12.5px;
   line-height: 1.55;
-  margin: 0;
-  background: transparent;
+  opacity: 0.9;
+  margin: 4px 0 8px;
+  max-width: 34ch;
 }
 
-.acc-dots{
-  display: flex;
+.acc-discover{
+  display: inline-flex;
+  align-items: center;
   gap: 10px;
-  margin-top: 28px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-bg-white);
+  text-decoration: none;
+  width: fit-content;
 }
+
+.acc-discover-icon{
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border-white-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.acc-discover-icon svg{
+  width: 13px;
+  height: 13px;
+}
+
+.acc-discover:hover .acc-discover-icon{
+  background: rgba(255,255,255,0.18);
+  transform: translateX(2px);
+}
+
+/* ---- card stack positioning ----
+   transform/opacity are now applied inline from JS based on continuous
+   scroll progress (see Accreditation.jsx) so the deck stays in the
+   small-big-small arrangement at rest, not just mid-scroll. */
+
 
 .acc-dot{
   width: 8px;
@@ -191,13 +248,13 @@
 
 @media (max-width: 860px){
   .acc-root{ padding: 8vw 6vw 0; }
+  .acc-bg-number{ left: 3%; opacity: 0.05; }
 }
 
 @media (max-width: 480px){
   .acc-root{ padding: 12vw 5vw 0; }
   .acc-heading{ font-size: 22px; }
-  .acc-subtitle{ margin-bottom: 20px; font-size: 13.5px; }
-  .acc-card-stage{ width: 90vw; height: 440px; }
-  .acc-image-wrap{ height: 58%; }
-  .acc-card-body{ padding: 14px 18px; }
+  .acc-card-stage{ width: 84vw; height: 56vh; }
+  .acc-card{ padding: 16px 18px 20px; }
+  .acc-bg-number{ font-size: clamp(90px, 30vw, 160px); left: 2%; }
 }

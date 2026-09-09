@@ -5,9 +5,39 @@
   --color-primary: #5B3765;
   --color-primary-light: #BA88AE;
   --color-primary-lighter: #D6A8C4;
+  --color-primary-dark: #4a2c52;
+  --color-primary-hover: #7e3892;
+  --color-primary-gold: #c9932f;
+  --color-primary-gold-dark: #a96f16;
+  --color-primary-gold-light: #e2b45c;
   --color-accent: #9E6899;
   --color-accent-bg: #f6ecf3;
   --color-accent-bg-alt: #fdfaf9;
+
+  /* ============================================================
+     ACCENT COLORS
+     ============================================================ */
+  --color-accent-header: #8b5cf6;
+  --color-accent-header-dark: #6d3fd6;
+  --color-accent-footer: #d1a15a;
+  --color-accent-walnut: #2b1c12;
+  --color-accent-walnut-mid: #6b4a30;
+  --color-accent-walnut-light: #c9975a;
+  --color-accent-violet: #6c5ce7;
+  --color-accent-violet-dark: #4b3fd1;
+   --color-accent-eyebrow: #96723f;
+   --color-accent-gold: #8a641d;
+   --color-accent-gold-dark: #765315;
+   --color-accent-gold-warm: #c1852f;
+   --color-accent-gold-light: #d5a65e;
+   --color-accent-gold-deep: #8f5a1e;
+   --color-accent-accreditation-gold: #b8842e;
+   --color-accent-green: #6fbf3c;
+   --color-accent-green-dark: #1c6e5a;
+   --color-accent-green-deep: #14503f;
+   --color-accent-green-light: #4c8a73;
+   --color-cursor-green: #22c55e;
+   --color-cursor-gold: #facc15;
 
   /* ============================================================
      TEXT COLORS
@@ -22,6 +52,10 @@
   --color-text-slate: #64748b;
   --color-text-white: #ffffff;
   --color-text-placeholder: #a39f99;
+   --color-text-bluegray: #5b6b7a;
+   --color-text-charcoal: #2b2b2b;
+   --color-white: #ffffff;
+   --color-black: #1a1a1a;
 
   /* ============================================================
      BACKGROUND COLORS
@@ -35,6 +69,14 @@
   --color-bg-card-hover: linear-gradient(160deg, #ffffff 0%, #fdfaf9 55%, #f5d4ec 100%);
   --color-bg-hero-form: linear-gradient(135deg, #ffffff 0%, #f6ecf3 50%, #D6A8C4 100%);
   --color-bg-footer: linear-gradient(180deg, #5B3765 0%, #5B3765 70%, #6d4574 100%);
+   --color-page-cream: #f6f1e8;
+   --color-page-surface: #fbf7f0;
+   --color-page-ink: #2a2621;
+   --color-page-muted: #8a8072;
+   --color-surface-white: #fffdf9;
+   --color-surface-light: #fffdf8;
+   --color-background-green-soft: #eef2ea;
+   --color-background-green-gradient: linear-gradient(160deg, #e3ecdb 0%, #eef2ea 100%);
 
   /* ============================================================
      BORDER COLORS
@@ -48,7 +90,17 @@
   --color-border-neutral-alt: #e8e2e5;
   --color-border-purple-soft: rgba(91, 55, 101, 0.25);
   --color-border-purple-softer: rgba(91, 55, 101, 0.35);
-  --color-header-border: rgba(0, 0, 0, 0.08);
+   --color-header-border-neutral: rgba(0, 0, 0, 0.08);
+   --color-header-border: rgba(255, 255, 255, 0.1);
+   --color-border-white-soft: rgba(255, 255, 255, 0.1);
+   --color-border-white-medium: rgba(255, 255, 255, 0.16);
+   --color-border-white-strong: rgba(255, 255, 255, 0.55);
+   --color-border-green-soft: rgba(28, 110, 90, 0.15);
+   --color-border-green-medium: rgba(28, 110, 90, 0.2);
+   --color-border-green-strong: rgba(47, 106, 87, 0.35);
+   --color-border-gold: rgba(201, 147, 47, 0.5);
+   --color-border-cream: #e5e1d8;
+   --color-border-gray: #e2e2e2;
 
   /* ============================================================
      SHADOW COLORS
@@ -64,6 +116,7 @@
   --color-shadow-black-medium: rgba(0, 0, 0, 0.12);
   --color-shadow-black-strong: rgba(0, 0, 0, 0.15);
   --color-shadow-black-heavy: rgba(0, 0, 0, 0.18);
+   --color-header-shadow: rgba(0, 0, 0, 0.3);
 
   /* ============================================================
      STATUS / UTILITY COLORS
@@ -86,14 +139,45 @@
   /* ============================================================
      MISC / ACCENT
      ============================================================ */
-  --color-acc-eyebrow: #96723f;
   --color-input-label: #4A3E48;
   --color-program-text: #4a2c40;
+   --color-acc-eyebrow: var(--color-accent-eyebrow);
+   --color-gold: var(--color-accent-gold);
+   --color-gold-dark: var(--color-accent-gold-dark);
+   --color-green: var(--color-accent-green);
+   --color-green-dark: var(--color-accent-green-dark);
+   --color-green-deep: var(--color-accent-green-deep);
+   --color-green-gradient: linear-gradient(90deg, var(--color-green-dark), var(--color-green));
+   --color-button-hover-bg: #fcf6fc;
+   --color-header-bg: rgba(20, 20, 30, 0.55);
+   --color-header-white: #f5f6fa;
+   --color-header-muted: #a9adc4;
+   --color-header-accent: var(--color-accent-header);
+   --color-header-accent-dark: var(--color-accent-header-dark);
+   --color-header-cta: #3c8372;
+   --color-header-cta-dark: #22725f;
+   --color-header-cta-hover: #4a9683;
+   --color-header-cta-hover-dark: #2d8a72;
+   --color-gold-warm: var(--color-accent-gold-warm);
+   --color-gold-light: var(--color-accent-gold-light);
+   --color-gold-deep: var(--color-accent-gold-deep);
+   --color-accreditation-gold: var(--color-accent-accreditation-gold);
+   --color-green-light: var(--color-accent-green-light);
+   --color-green-deep-dark: #1c4335;
+   --color-green-button-dark: #124f40;
+   --color-green-button-deep: #0e3d31;
 
   /* ============================================================
      TYPOGRAPHY
      ============================================================ */
-  --font-serif: Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", sans-serif;
-  --font-mono: "Courier New", monospace;
+   --font-georgia: Georgia, serif;
+   --font-fraunces: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+   --font-inter: "Inter", "Helvetica Neue", Arial, sans-serif;
+   --font-poppins: "Poppins", "Inter", Arial, sans-serif;
+   --font-dm-sans: "DM Sans", "Inter", Arial, sans-serif;
+   --font-plex-mono: "IBM Plex Mono", "Courier New", monospace;
+   --font-serif: var(--font-georgia);
+   --font-sans: "Plus Jakarta Sans", sans-serif;
+   --font-mono: "Courier New", monospace;
+   --font-body: var(--font-sans);
 }

@@ -1,0 +1,238 @@
+.faq-wrapper {
+  font-family: var(--font-serif);
+  padding: 100px 40px;
+  display: flex;
+  margin-top: -60px;
+  justify-content: center;
+}
+
+.faq-wrapper * {
+  font-family: inherit;
+}
+
+.faq-grid-container {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 50px;
+  max-width: 1220px;
+  width: 100%;
+  align-items: center;
+}
+
+/* SIDE PANEL */
+.faq-side-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  margin-top: 20px;
+  margin-left: -60px;
+  height: fit-content;
+}
+
+.faq-eyebrow-tag {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--color-gold);
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.faq-eyebrow-dash {
+  width: 22px;
+  height: 2px;
+  background: var(--color-gold);
+  display: inline-block;
+}
+
+.faq-main-title {
+  font-size: clamp(30px, 4vw, 66px);
+  font-weight: 800;
+  line-height: 1.15;
+  margin: 0;
+}
+
+.faq-title-dark {
+  color: var(--color-black);
+}
+
+.faq-title-gradient {
+  background: var(--color-green-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.faq-underline {
+  width: 70px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--color-green-gradient);
+  margin: 20px 0 25px 0;
+}
+
+.faq-desc-text {
+  font-size: 22px;
+  line-height: 1.7;
+  color: var(--color-text-slate);
+  margin: 0;
+  text-align: justify;
+}
+
+/* =========================================================
+   HUB & SPOKE VISUAL
+========================================================= */
+
+.faq-hub-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+   margin-left: 200px;
+   margin-top: 80px;
+  gap: 22px;
+  min-width: 0;
+}
+
+.faq-hub-stage {
+  position: relative;
+  width: 520px;
+  aspect-ratio: 1;
+  flex-shrink: 0;
+  max-width: 100%;
+}
+
+.faq-hub-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.faq-hub-line {
+  stroke: #a9d18d;
+  stroke-width: 1.5;
+  opacity: 0.7;
+}
+
+.faq-hub-dot {
+  fill: #6fbf3c;
+}
+
+.faq-hub-halo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 32%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgba(111, 191, 60, 0.18);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.faq-hub-core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 20.8%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: 0.3px;
+  color: var(--color-text-white);
+  background: #14251f;
+  box-shadow: 0 14px 32px rgba(20, 37, 31, 0.35);
+  z-index: 5;
+}
+
+.faq-hub-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 72px;
+  aspect-ratio: 1;
+  padding: 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border: 1px solid var(--color-border-green-soft);
+  box-shadow: 0 8px 20px rgba(15, 42, 74, 0.1);
+  color: var(--color-green-dark);
+  z-index: 6;
+}
+
+/* INDIVIDUAL NODE POSITIONS */
+.faq-node-1 { left: 35%; top: 1.2692%; }
+.faq-node-2 { left: 73.1778%; top: 19.1947%; }
+.faq-node-3 { left: 60.6509%; top: 71.6707%; }
+.faq-node-4 { left: 9.3491%; top: 70.6707%; }
+.faq-node-5 { left: 3.8222%; top: 22.1947%; }
+
+.faq-hub-node-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(28, 110, 90, 0.08);
+  color: var(--color-green-dark);
+  flex-shrink: 0;
+}
+
+.faq-hub-caption {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text-bluegray);
+  text-align: center;
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .faq-wrapper {
+    padding: 70px 24px;
+  }
+
+  .faq-grid-container {
+    grid-template-columns: 1fr;
+  }
+
+  .faq-side-panel {
+    margin-top: 30px;
+  }
+
+  .faq-hub-stage {
+    width: 360px;
+  }
+
+  .faq-hub-halo {
+    width: 41.7%;
+  }
+
+  .faq-hub-core {
+    width: 25%;
+    font-size: 12px;
+  }
+
+  .faq-hub-node {
+    width: 58px;
+  }
+
+  .faq-hub-node-icon {
+    width: 28px;
+    height: 28px;
+  }
+}

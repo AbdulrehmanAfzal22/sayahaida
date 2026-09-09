@@ -2,12 +2,141 @@
 // CLIENT LOGOS / SERVICES
 // =========================================================
 
-import { images, productVideos, serviceVideos } from "../assets/images";
+import { images, journeyVideos, productVideos, serviceVideos } from "../assets/images";
 
 import cl1 from "../assets/cl1.png";
 import cl2 from "../assets/cl2.png";
 import cl3 from "../assets/cl3.png";
 import cl4 from "../assets/cl4.png";
+
+export const navItems = [
+  { id: "home", label: "Home" },
+  { id: "about", label: "About" },
+  { id: "features", label: "Features" },
+  { id: "faq", label: "FAQ" },
+  { id: "contact", label: "Contact" },
+];
+
+export const faqCategories = ["Getting started", "About Khaldun", "Products", "Yesaya"];
+
+export const sparklePositions = [
+  { x: -22, y: -18, size: 4, delay: 0 },
+  { x: 20, y: -22, size: 3, delay: 0.05 },
+  { x: -26, y: 14, size: 3, delay: 0.1 },
+  { x: 24, y: 18, size: 4, delay: 0.08 },
+  { x: 0, y: -28, size: 3, delay: 0.15 },
+  { x: -8, y: 26, size: 3, delay: 0.12 },
+];
+
+export const holdings = [
+  {
+    number: "01",
+    category: "Software",
+    title: "Khaldun Systems",
+    meta: "artificial intelligence · decision verification",
+    description:
+      "Shows leaders what is really happening beneath a plan, pressure-tests the assumptions holding it up, and rehearses the decision before it costs anything.",
+    founded: "2023",
+    extra: "BASED — remote",
+    accent: "var(--teal)",
+    accentDeep: "var(--teal-deep)",
+    sigil: (
+      <svg viewBox="0 0 34 34" fill="none">
+        <circle cx="9" cy="10" r="2.4" stroke="currentColor" strokeWidth="1.2" />
+        <circle cx="25" cy="10" r="2.4" stroke="currentColor" strokeWidth="1.2" />
+        <circle cx="17" cy="22" r="2.8" stroke="currentColor" strokeWidth="1.2" />
+        <circle cx="17" cy="9" r="1.6" fill="currentColor" />
+        <path d="M11 11l4.5-1.5M23 11l-4.5-1.5M11 12l5 8M23 12l-5 8" stroke="currentColor" strokeWidth="1" strokeLinecap="round" />
+      </svg>
+    ),
+  },
+  {
+    number: "02",
+    category: "Accountancy",
+    title: "M.A. Chaudhari & Co.",
+    meta: "chartered accountancy · Gujranwala, Pakistan",
+    description:
+      "Serving Pakistani businesses since 1986 — the only QCR-certified practice in Gujranwala, audits and filings held to the regulator's own standard.",
+    founded: "1986",
+    extra: "CERT — QCR",
+    accent: "var(--teal)",
+    accentDeep: "var(--teal-deep)",
+    sigil: (
+      <svg viewBox="0 0 34 34" fill="none">
+        <rect x="8" y="6" width="18" height="22" rx="1.5" stroke="currentColor" strokeWidth="1.2" />
+        <path d="M12 12h10M12 16h10M12 20h6" stroke="currentColor" strokeWidth="1" strokeLinecap="round" />
+        <circle cx="24" cy="24" r="4.5" stroke="currentColor" strokeWidth="1.2" fill="var(--card)" />
+        <path d="M22.3 24l1.2 1.3 2.2-2.6" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    ),
+  },
+  {
+    number: "03",
+    category: "Finance",
+    title: "Yesaya",
+    meta: "fintech · Kingdom of Saudi Arabia",
+    description:
+      "Financial infrastructure built for the Saudi market — routine banking and payments moved onto software Saudi institutions can build on.",
+    founded: "2024",
+    extra: "BASED — Riyadh",
+    accent: "var(--teal)",
+    accentDeep: "var(--teal-deep)",
+    sigil: (
+      <svg viewBox="0 0 34 34" fill="none">
+        <path d="M6 26h22" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+        <rect x="9" y="17" width="4" height="9" rx="0.6" stroke="currentColor" strokeWidth="1.2" />
+        <rect x="15" y="12" width="4" height="14" rx="0.6" stroke="currentColor" strokeWidth="1.2" />
+        <rect x="21" y="7" width="4" height="19" rx="0.6" stroke="currentColor" strokeWidth="1.2" />
+        <path d="M9 9l6-4 5 3 6-4" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" opacity="0.55" />
+      </svg>
+    ),
+  },
+];
+
+export const journeyStages = [
+  {
+    number: "01",
+    title: "Chartered Accountant",
+    description:
+      "A foundation in finance, audit and assurance — the discipline everything else is built on. Every decision that follows traces back to that rigor.",
+    video: journeyVideos.a,
+    category: "Finance",
+  },
+  {
+    number: "02",
+    title: "Governance & Business Advisor",
+    description:
+      "Working with organizations on controls, risk and the financial decisions that shape their direction. Governance isn't a checkbox — it's how trust gets built into a business.",
+    video: journeyVideos.d,
+    category: "Governance",
+  },
+  {
+    number: "03",
+    title: "AI Strategist",
+    description:
+      "Bringing AI into business, finance and leadership — not as a tool bolted on, but as a way of deciding. It changes what leaders can see before they decide.",
+    video: journeyVideos.c,
+    category: "Strategy",
+  },
+  {
+    number: "04",
+    title: "Intelligence Builder",
+    description:
+      "Designing AI-driven systems that put strategy into motion. Each one turns a business question into something that runs on its own.",
+    tags: ["ORBITAL", "MAGNUS", "CORNELIUS"],
+    video: journeyVideos.b,
+    category: "AI Systems",
+  },
+  {
+    number: "05",
+    title: "Future-Focused Leader",
+    description:
+      "Connecting finance, technology, governance and executive decision-making into one point of view. It's the vantage point everything else was building toward.",
+    current: true,
+    video: journeyVideos.e,
+    category: "Leadership",
+  },
+];
 
 
 // =========================================================
@@ -320,31 +449,140 @@ export const newWay = [
 // FAQ
 // =========================================================
 
-export const faqs = [
+export const faq = [
   {
-    question: "Who do you typically work with?",
+    category: "Getting started",
+    question: "How do you deploy this without a full overhaul?",
     answer:
-      "I partner with CEOs, boards, and leadership teams across finance, healthcare, and education who are serious about adopting AI responsibly — not experimenting, but building it into how they actually operate and govern.",
+      "We start with one high-value decision, run a narrow pilot, and prove the result before expanding further.",
   },
   {
-    question: "What does a typical engagement look like?",
+    category: "Getting started",
+    question: "What are some good first use cases?",
     answer:
-      "It starts with understanding where you are today — your data, your risk appetite, your leadership readiness. From there, we build a roadmap that's specific to your organization, not a generic template. Engagements range from a focused strategy sprint to a multi-month transformation partnership.",
+      "A heavy monthly management review, a KYC workflow, a suspected margin leak, or a compliance process needing traceability.",
   },
   {
-    question: "Do you only work with clients in Pakistan?",
+    category: "Getting started",
+    question: "How is ROI measured?",
     answer:
-      "No. Over the past decade, I've advised organizations across KSA, UAE, USA, and Pakistan. Distance isn't a barrier — most of the work happens through structured workshops, calls, and documentation regardless of where you're based.",
+      "We track a baseline before deployment and compare it after, so the commercial value is visible, not assumed.",
   },
   {
-    question: "How is this different from hiring a traditional consultant?",
+    category: "Getting started",
+    question: "What happens after the pilot works?",
     answer:
-      "Most consultants bring frameworks. I bring executive-level AI and governance expertise combined with real board-level experience — so the strategy we build isn't just technically sound, it's something your leadership team can actually defend and act on.",
+      "We add the integrations, permissions, and controls for production, then expand into adjacent decisions.",
   },
   {
-    question: "What happens after I reach out?",
+    category: "About Khaldun",
+    question: "What is Khaldun, in simple terms?",
     answer:
-      "You'll hear back within one business day to schedule a short discovery call. No pitch, no pressure — just a conversation to understand your situation and see if there's a genuine fit before anything moves forward.",
+      "A governed AI platform that connects your enterprise data and turns it into decisions you can trust — with the reasoning shown.",
+  },
+  {
+    category: "About Khaldun",
+    question: "How is this different from just using ChatGPT?",
+    answer:
+      "It runs on your governed data and decision rules, with source attribution and audit trails — not just a prompt in, answer out.",
+  },
+  {
+    category: "About Khaldun",
+    question: "Who is Khaldun built for?",
+    answer:
+      "CEOs, CFOs, COOs, and risk leaders managing complex, high-cost decisions across finance, legal, labs, and education.",
+  },
+  {
+    category: "About Khaldun",
+    question: "Does Khaldun replace dashboards or reports?",
+    answer:
+      "No — dashboards show the numbers. Khaldun explains what's driving them and what to do about it.",
+  },
+  {
+    category: "Products",
+    question: "What live products can I actually try?",
+    answer:
+      "Medicine Intelligence, CLINOS, MindMatch, and SchoolTwin AI are live now. Cornelius, for tax, is coming soon.",
+  },
+  {
+    category: "Products",
+    question: "What does ORBITAL do?",
+    answer:
+      "Stress-tests your business system across thousands of scenarios to show where it breaks and which decisions actually move survival odds.",
+  },
+  {
+    category: "Products",
+    question: "How many scenarios does ORBITAL actually test?",
+    answer:
+      "Up to 10,000 variations per experiment, showing the full spread of likely outcomes — not one lucky guess.",
+  },
+  {
+    category: "Products",
+    question: "What has ORBITAL discovered in real simulations?",
+    answer:
+      "In one sector run, it found cash starvation — not falling revenue — was the real failure mechanism behind margin pressure.",
+  },
+  {
+    category: "Products",
+    question: "What does MAGNUS do?",
+    answer:
+      "Checks whether your narrative matches the evidence, surfacing anomalies and hidden risk the data doesn't openly show.",
+  },
+  {
+    category: "Products",
+    question: "What does SIMFORE do?",
+    answer:
+      "Models what happens if you change price, volume, supplier, or another key assumption — before you commit to the decision.",
+  },
+  {
+    category: "Yesaya",
+    question: "What is Yesaya Consultancy?",
+    answer:
+      "A consultancy offering finance, compliance, governance, and digital innovation advisory across sectors.",
+  },
+  {
+    category: "Yesaya",
+    question: "Who is behind Yesaya?",
+    answer:
+      "An alliance between a Pakistani chartered accountancy firm and Wajda, a Saudi ICT and infrastructure enterprise.",
+  },
+  {
+    category: "Yesaya",
+    question: "What services does Yesaya offer?",
+    answer:
+      "Audit, tax, and financial advisory on one side, ERP implementation and ICT infrastructure on the other.",
+  },
+  {
+    category: "Yesaya",
+    question: "Does Yesaya work with government clients?",
+    answer:
+      "Yes — alongside private businesses seeking strategic advisory, Yesaya also supports government entities on digital transformation.",
+  },
+];
+
+
+export const metricsTabs = [
+  {
+    id: "branding",
+    label: "✦ Personal Branding (The Slow Trust)",
+    badge: "Phase 1: First 3–6 Months",
+    badgeVariant: "default", // "default" | "orange"
+    heading: "Becoming Known, Liked & Trusted",
+    body:
+      "Consistent posting on LinkedIn, Instagram, and Facebook showing up as the founder and expert. No direct selling or pitching—just pure authority building in AI Accounting.",
+    statusLabel: "Focus: Organic Trust & Inbound Authority",
+    statusVariant: "default", // "default" | "orange"
+  },
+  {
+    id: "sales",
+    label: "⚡ Sales Outreach (The Direct Ask)",
+    badge: "Separate Channel",
+    badgeVariant: "orange",
+    heading: "Direct Pitching & Closing",
+    body:
+      "Cold calls, pitches, and direct outreach run strictly through a separate sales channel. Never mixed into Khadija's personal brand profile to preserve authority and trust.",
+    statusLabel: "Focus: Conversions & Deal Closure",
+    statusVariant: "orange",
   },
 ];
 

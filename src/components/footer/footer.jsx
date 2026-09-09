@@ -32,7 +32,7 @@ function Footer() {
             through reliable audit, tax, financial, and AI advisory support.
           </p>
           <div className="social-icons">
-            <a href="#" className="icon" aria-label="LinkedIn">
+            <a href="https://www.linkedin.com/in/makhadija/recent-activity/all/" className="icon" aria-label="LinkedIn">
               <FaLinkedinIn size={16} />
             </a>
             <a href="#" className="icon" aria-label="Facebook">
@@ -74,9 +74,8 @@ function Footer() {
           <ul className="footer-links">
             <li><a href="#about">About Us</a></li>
             <li><a href="#features">Features</a></li>
-            <li><a href="#faq">FAQ</a></li>
-            <li><a href="#pricing">Pricing</a></li>
-            <li><a href="#contact">Contact Us</a></li>
+            <li><a href="/faq">FAQ</a></li>
+            <li><a href="/contact">Contact Us</a></li>
           </ul>
         </div>
 
@@ -108,8 +107,7 @@ function Footer() {
 
           <div className="footer-legal">
             <a href="#about">About</a>
-            <a href="#pricing">Pricing</a>
-            <a href="#contact">Contact</a>
+            <a href="/contact">Contact</a>
           </div>
         </div>
       </div>

@@ -11,15 +11,7 @@ import {
 } from "../button/button";
 
 import { images } from "../../assets/images";
-
-const navItems = [
-  { id: "home", label: "Home" },
-  { id: "about", label: "About" },
-  { id: "features", label: "Features" },
-  { id: "faq", label: "FAQ" },
-  { id: "pricing", label: "Pricing" },
-  { id: "contact", label: "Contact" },
-];
+import { navItems } from "../../data/data";
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -67,9 +59,22 @@ function Header() {
     setMenuOpen(false);
   };
 
+  const goToFAQ = () => {
+    cleanupAnimations();
+    window.location.assign("/faq");
+    setMenuOpen(false);
+  };
+
   const handleNavClick = (id) => {
     if (id === "about") return goToAbout();
     if (id === "features") return goToFeatures();
+    if (id === "faq") return goToFAQ();
+    if (id === "contact") {
+      cleanupAnimations();
+      window.location.assign("/contact");
+      setMenuOpen(false);
+      return;
+    }
     return scrollToSection(id);
   };
 

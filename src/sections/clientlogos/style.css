@@ -1,34 +1,56 @@
+/* =========================================================
+   FONT
+========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap'
+);
+
+
+/* =========================================================
+   SERVICES SECTION
+========================================================= */
+
 .section {
-  --color-accent-services: #6c4cf1;
-  --color-accent-services-dark: #4b2fd1;
+  --color-accent-services: var(--color-gold);
+  --color-accent-dark: var(--color-gold-dark);
+  --color-accent-deep: var(--color-gold-deep);
 
   width: 100%;
-  padding: 20px 0 60px;
+  padding: 35px 0 70px;
 
-  font-family: var(--font-serif);
+  font-family: var(--font-dm-sans);
 
   overflow: hidden;
+  margin-top: -35px;
 
-  margin-top: 60px;
-
-   background: #ffffff !important;
+  background: var(--color-white) !important;
 
   box-shadow: none;
   border-radius: 0;
 }
 
+.section,
 .section * {
-  font-family: inherit;
+  font-family: var(--font-dm-sans);
 }
+
+
+/* =========================================================
+   PAGE
+========================================================= */
 
 html,
 body,
 #root {
-  background: #ffffff !important;
+  background: var(--color-white) !important;
   margin: 0;
   padding: 0;
 }
 
+
+/* =========================================================
+   REMOVE DEFAULT EFFECTS
+========================================================= */
 
 .section::before,
 .section::after {
@@ -38,7 +60,7 @@ body,
 
 
 /* =========================================================
-   HERO
+   HERO WRAPPER
 ========================================================= */
 
 .heroWrapper {
@@ -46,7 +68,7 @@ body,
   align-items: center;
   justify-content: space-between;
 
-  gap: 60px;
+  gap: 75px;
 
   padding: 0 60px;
 }
@@ -58,117 +80,448 @@ body,
 
 .heroLeft {
   flex: 1;
-
-  max-width: 480px;
-}
-
-.heroTag {
-  display: flex;
-  align-items: center;
-
-  gap: 10px;
-
-  color: var(--color-accent-services);
-
-  font-size: 13px;
-
-  font-weight: 600;
-
-  letter-spacing: 3px;
-
-  margin-bottom: 18px;
-}
-
-.heroTag::before {
-  content: "";
-
-  width: 28px;
-  height: 2px;
-
-  background: var(--color-accent-services);
-}
-
-.heroTitle {
-  font-size: 48px;
-
-  font-weight: 600;
-
-  line-height: 1.1;
-
-  margin: 0 0 20px;
-
-  background:
-    linear-gradient(
-      100deg,
-      #241b47 15%,
-      var(--color-accent-services) 85%
-    );
-
-  -webkit-background-clip: text;
-  background-clip: text;
-
-  color: transparent;
-}
-
-.heroSubtitle {
-  font-size: 16px;
-
-  color: var(--color-text-body);
-
-  line-height: 1.7;
-
-  margin: 0 0 32px;
-
-  max-width: 420px;
-}
-
-.heroButtons {
-  display: flex;
-
-  gap: 14px;
-}
-
-.btnPrimary {
-  background: var(--color-accent-services);
-
-  color: #fff;
-
-  border: none;
-
-  padding: 14px 30px;
-
-  border-radius: 40px;
-
-  font-weight: 600;
-
-  font-size: 15px;
-
-  cursor: pointer;
-
-  box-shadow:
-    0 14px 28px
-    rgba(108, 76, 241, 0.35);
-
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
-}
-
-.btnPrimary:hover {
-  transform: translateY(-2px);
-
-  box-shadow:
-    0 18px 34px
-    rgba(108, 76, 241, 0.45);
+  max-width: 520px;
+  margin-left: 60px;
+  position: relative;
+  z-index: 5;
 }
 
 
 /* =========================================================
-   COLLAGE AREA
+   TAG
+========================================================= */
+
+.heroTag {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  color: var(--color-gold);
+
+  font-size: 12px;
+  font-weight: 700;
+
+  letter-spacing: 3.2px;
+
+  margin-bottom: 19px;
+
+  text-transform: uppercase;
+}
+
+.heroTagDash {
+  width: 22px;
+  height: 2px;
+  background: var(--color-gold);
+  display: inline-block;
+  flex: 0 0 22px;
+}
+
+
+/* =========================================================
+   MAIN HEADING
+========================================================= */
+
+.heroTitle {
+  position: relative;
+  max-width: 700px;
+  margin: 0;
+  font-family: var(--font-dm-sans);
+  font-size: clamp(50px, 4.8vw, 65px);
+  line-height: 1.02;
+  font-weight: 800;
+  letter-spacing: -3px;
+}
+
+.heroTitleDark {
+  color: var(--color-black);
+}
+
+.heroTitleGradient {
+  background: var(--color-green-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+
+/* SMALL ACCENT UNDER HEADING */
+
+.heroTitle::after {
+  content: "";
+
+  display: block;
+
+  width: 46px;
+  height: 3px;
+
+  margin-top: 19px;
+
+  border-radius: 10px;
+
+  background: var(--color-green-gradient);
+
+  opacity: 0.9;
+}
+
+
+
+
+/* =========================================================
+   DESCRIPTION
+========================================================= */
+
+.heroSubtitle {
+  max-width: 620px;
+  margin-top: 28px;
+  color: #626262;
+  font-family: var(--font-dm-sans);
+  font-size: 19px;
+  line-height: 1.72;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+
+
+/* =========================================================
+   BUTTON AREA
+========================================================= */
+
+.heroButtons {
+  display: flex;
+
+  align-items: center;
+  margin-top: 50px;
+  gap: 14px;
+
+  perspective: 1000px;
+}
+
+
+/* =========================================================
+   MAGNETIC WRAPPER
+========================================================= */
+
+.buttonMagnet {
+  display: inline-flex;
+
+  position: relative;
+}
+
+
+/* =========================================================
+   PREMIUM PRICING BUTTON
+========================================================= */
+
+.btnPrimary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 195px;
+  height: 58px;
+  padding: 0 28px;
+  border: 1px solid var(--color-border-white-medium);
+  border-radius: 14px;
+  background: var(--color-green-dark);
+  color: var(--color-white);
+  font-family: var(--font-dm-sans);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.1px;
+  cursor: pointer;
+  overflow: hidden;
+  isolation: isolate;
+  transform-style: preserve-3d;
+  will-change: transform;
+  box-shadow: 0 5px 0 var(--color-green-button-dark), 0 12px 24px rgba(28, 110, 90, 0.20), 0 20px 38px rgba(28, 110, 90, 0.08);
+  transition: box-shadow 0.35s ease, background 0.35s ease, border-color 0.35s ease;
+}
+
+/* =========================================================
+   BUTTON INNER LIGHT
+========================================================= */
+
+.btnPrimary::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  border-radius: inherit;
+
+  background:
+    linear-gradient(120deg,
+      rgba(255, 255, 255, 0.18),
+      transparent 30%,
+      transparent 65%,
+      rgba(255, 255, 255, 0.06));
+
+  opacity: 0.9;
+
+  pointer-events: none;
+
+  z-index: 0;
+}
+
+
+/* =========================================================
+   SOFT BUTTON SHINE
+========================================================= */
+
+.btnPrimary::after {
+  content: "";
+
+  position: absolute;
+
+  top: -70%;
+
+  left: -35%;
+
+  width: 35%;
+
+  height: 220%;
+
+  background:
+    linear-gradient(90deg,
+      transparent,
+      rgba(255, 255, 255, 0.18),
+      transparent);
+
+  transform: rotate(20deg);
+
+  transition:
+    left 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+
+  pointer-events: none;
+
+  z-index: 2;
+}
+
+/* =========================================================
+   BUTTON HOVER
+========================================================= */
+
+.btnPrimary:hover {
+  background: var(--color-green-dark);
+
+  border-color: rgba(255, 255, 255, 0.22);
+
+  box-shadow:
+    0 6px 0 var(--color-green-button-deep),
+    0 16px 30px rgba(28, 110, 90, 0.25),
+    0 0 28px rgba(28, 110, 90, 0.14);
+}
+
+/* =========================================================
+   CURSOR FOLLOWING GLOW
+========================================================= */
+
+.buttonGlow {
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  width: 100px;
+  height: 100px;
+
+  border-radius: 50%;
+
+  transform:
+    translate(-50%, -50%) scale(0.5);
+
+  background:
+    radial-gradient(circle,
+      rgba(255, 255, 255, 0.25) 0%,
+      rgba(255, 255, 255, 0.09) 35%,
+      transparent 72%);
+
+  opacity: 0;
+
+  pointer-events: none;
+
+  z-index: 1;
+
+  filter: blur(4px);
+}
+
+
+/* =========================================================
+   TOP EDGE
+========================================================= */
+
+.buttonTopEdge {
+  position: absolute;
+
+  top: 1px;
+
+  left: 13%;
+  right: 13%;
+
+  height: 1px;
+
+  border-radius: 100%;
+
+  background: rgba(255, 255, 255, 0.32);
+
+  opacity: 0.8;
+
+  pointer-events: none;
+
+  z-index: 4;
+}
+
+
+/* =========================================================
+   BUTTON ICON
+========================================================= */
+
+.buttonIcon {
+  position: relative;
+
+  z-index: 5;
+
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 28px;
+  height: 28px;
+
+  border-radius: 9px;
+
+  background: rgba(255, 255, 255, 0.11);
+
+  border: 1px solid rgba(255, 255, 255, 0.10);
+
+  font-size: 17px;
+
+  font-weight: 500;
+
+  line-height: 1;
+
+  transform: translateZ(12px);
+
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease;
+}
+
+
+/* =========================================================
+   BUTTON TEXT
+========================================================= */
+
+.buttonText {
+  position: relative;
+
+  z-index: 5;
+
+  transform: translateZ(12px);
+
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   ARROW
+========================================================= */
+
+.buttonArrow {
+  position: relative;
+
+  z-index: 5;
+
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 28px;
+  height: 28px;
+
+  border-radius: 9px;
+
+  background: rgba(255, 255, 255, 0.13);
+
+  border: 1px solid rgba(255, 255, 255, 0.09);
+
+  font-size: 17px;
+
+  line-height: 1;
+
+  transform: translateZ(16px);
+
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.3s ease;
+}
+
+
+/* =========================================================
+   BUTTON HOVER
+========================================================= */
+
+.btnPrimary:hover {
+  background: var(--color-green-dark);
+
+  border-color: rgba(255, 255, 255, 0.22);
+
+  box-shadow:
+    0 6px 0 var(--color-green-button-deep),
+    0 16px 30px rgba(28, 110, 90, 0.25),
+    0 0 28px rgba(28, 110, 90, 0.14);
+}
+
+
+
+ .buttonArrow {
+  transform:
+    translateZ(18px) translateX(5px);
+
+  background: rgba(255, 255, 255, 0.22);
+}
+
+
+.btnPrimary:hover .buttonIcon {
+  transform:
+    translateZ(14px) translateY(-1px);
+
+  background: rgba(255, 255, 255, 0.17);
+}
+
+
+/* =========================================================
+   ACTIVE
+========================================================= */
+
+.btnPrimary:active {
+  box-shadow:
+    0 2px 0 var(--color-green-button-deep),
+    0 7px 14px rgba(28, 110, 90, 0.18);
+}
+
+
+/* =========================================================
+   FOCUS
+========================================================= */
+
+.btnPrimary:focus-visible {
+  outline: 2px solid rgba(28, 110, 90, 0.40);
+
+  outline-offset: 5px;
+}
+
+/* =========================================================
+   COLLAGE
 ========================================================= */
 
 .heroRight {
   position: relative;
+
+  margin-right: 50px;
 
   flex: 1;
 
@@ -194,7 +547,6 @@ body,
   position: relative;
 
   width: 100%;
-
   height: 100%;
 
   transform-style: preserve-3d;
@@ -204,7 +556,7 @@ body,
 
 
 /* =========================================================
-   EACH IMAGE CARD
+   IMAGE CARD
 ========================================================= */
 
 .collageImg {
@@ -214,13 +566,13 @@ body,
 
   border-radius: 17px;
 
-  background: #fff;
+  background: #ffffff;
 
-  border: 4px solid #fff;
+  border: 4px solid var(--color-white);
 
   box-shadow:
-    0 12px 25px rgba(36, 27, 71, 0.13),
-    0 4px 10px rgba(36, 27, 71, 0.08);
+    0 12px 25px rgba(11, 51, 53, 0.13),
+    0 4px 10px rgba(11, 51, 53, 0.08);
 
   cursor: pointer;
 
@@ -252,12 +604,8 @@ body,
 
 
 /* =========================================================
-   REFERENCE-LIKE POSITIONS
+   COLLAGE POSITIONS
 ========================================================= */
-
-/*
-   TOP LEFT
-*/
 
 .collage1 {
   width: 31%;
@@ -270,10 +618,6 @@ body,
 }
 
 
-/*
-   TOP RIGHT / LARGE
-*/
-
 .collage2 {
   width: 54%;
   height: 39%;
@@ -284,10 +628,6 @@ body,
   z-index: 4;
 }
 
-
-/*
-   MIDDLE LEFT
-*/
 
 .collage3 {
   width: 43%;
@@ -300,10 +640,6 @@ body,
 }
 
 
-/*
-   BOTTOM CENTER
-*/
-
 .collage4 {
   width: 42%;
   height: 34%;
@@ -314,10 +650,6 @@ body,
   z-index: 2;
 }
 
-
-/*
-   MIDDLE / BOTTOM RIGHT
-*/
 
 .collage5 {
   width: 39%;
@@ -331,37 +663,31 @@ body,
 
 
 /* =========================================================
-   HOVER EFFECT
+   IMAGE HOVER
 ========================================================= */
-
-/*
-   IMPORTANT:
-
-   Jab kisi ek image par hover hoga,
-   sirf woh card upar aayega.
-*/
 
 .collageImg:hover {
   box-shadow:
-    0 25px 50px rgba(36, 27, 71, 0.24),
-    0 8px 18px rgba(36, 27, 71, 0.12);
+    0 25px 50px rgba(11, 51, 53, 0.24),
+    0 8px 18px rgba(11, 51, 53, 0.12);
 
   z-index: 100 !important;
 }
 
 
 /* =========================================================
-   RESPONSIVE
+   LARGE SCREEN
 ========================================================= */
 
 @media (max-width: 1279px) {
 
-  .heroTitle {
-    font-size: 42px;
+  .heroWrapper {
+    gap: 45px;
   }
 
-  .heroWrapper {
-    gap: 35px;
+  .heroTitle {
+    font-size: 46px;
+    max-width: 470px;
   }
 
 }
@@ -377,7 +703,10 @@ body,
     flex-direction: column;
 
     padding: 0 24px;
+
+    gap: 20px;
   }
+
 
   .heroLeft {
     max-width: 100%;
@@ -385,18 +714,34 @@ body,
     text-align: center;
   }
 
+
   .heroTag {
     justify-content: center;
   }
+
+
+  .heroTitle {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
 
   .heroSubtitle {
     margin-left: auto;
     margin-right: auto;
   }
 
+
+  .heroTitle::after {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+
   .heroButtons {
     justify-content: center;
   }
+
 
   .heroRight {
     width: 100%;
@@ -405,7 +750,7 @@ body,
 
     height: 400px;
 
-    margin: 30px auto 0;
+    margin: 20px auto 0;
   }
 
 }
@@ -418,11 +763,19 @@ body,
 @media (max-width: 899px) {
 
   .section {
-    margin-top: -20px;
+    margin-top: -10px;
   }
 
+
   .heroTitle {
-    font-size: 34px;
+    font-size: 40px;
+
+    max-width: 500px;
+  }
+
+
+  .heroSubtitle {
+    font-size: 15px;
   }
 
 }
@@ -437,31 +790,100 @@ body,
   .section {
     padding: 16px 0 40px;
 
-    margin-top: 65px;
+    margin-top: 25px;
   }
+
 
   .heroWrapper {
     padding: 0 16px;
+
+    gap: 20px;
   }
 
-  .heroTitle {
-    font-size: 28px;
+
+  .heroTag {
+    font-size: 10px;
+
+    letter-spacing: 2.3px;
+
+    margin-bottom: 14px;
   }
+
+
+  .heroTagDash {
+    width: 16px;
+    flex-basis: 16px;
+  }
+
+
+  .heroTitle {
+    font-size: 31px;
+
+    line-height: 1.12;
+
+    letter-spacing: -1.1px;
+
+    max-width: 100%;
+
+    margin-bottom: 17px;
+  }
+
+
+  .heroTitle::after {
+    width: 38px;
+
+    height: 2px;
+
+    margin-top: 15px;
+  }
+
 
   .heroSubtitle {
     font-size: 14px;
+
+    line-height: 1.7;
+
+    font-weight: 500;
+
+    max-width: 100%;
+
+    margin-bottom: 26px;
   }
+
 
   .heroRight {
     height: 330px;
 
-    margin-top: 25px;
+    margin-top: 10px;
   }
+
 
   .collageImg {
     border-width: 3px;
 
     border-radius: 13px;
+  }
+
+
+  .btnPrimary {
+    min-width: 165px;
+
+    height: 52px;
+
+    padding: 0 15px 0 17px;
+
+    border-radius: 15px;
+
+    font-size: 13px;
+  }
+
+
+  .buttonIcon,
+  .buttonArrow {
+    width: 26px;
+    height: 26px;
+
+    border-radius: 8px;
   }
 
 }
@@ -473,19 +895,38 @@ body,
 
 @media (max-width: 480px) {
 
-  .heroTitle {
-    font-size: 24px;
+  .section {
+    padding-top: 12px;
   }
+
+
+  .heroTitle {
+    font-size: 27px;
+
+    line-height: 1.15;
+  }
+
+
+  .heroSubtitle {
+    font-size: 14px;
+
+    line-height: 1.65;
+  }
+
 
   .heroRight {
     height: 285px;
   }
 
-  .btnPrimary {
-    padding: 12px 22px;
 
-    font-size: 14px;
+  .btnPrimary {
+    min-width: 155px;
+
+    height: 50px;
+
+    font-size: 13px;
   }
+
 
   .collageImg {
     border-radius: 11px;
@@ -501,12 +942,47 @@ body,
 @media (max-width: 360px) {
 
   .heroTitle {
-    font-size: 22px;
+    font-size: 24px;
   }
+
+
+  .heroSubtitle {
+    font-size: 13px;
+  }
+
 
   .heroRight {
     height: 260px;
   }
 
+
+  .btnPrimary {
+    min-width: 145px;
+
+    height: 48px;
+
+    font-size: 12px;
+  }
+
 }
 
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .btnPrimary,
+  .buttonArrow,
+  .buttonIcon,
+  .collageImg {
+    transition: none !important;
+  }
+
+
+  .buttonGlow {
+    display: none;
+  }
+
+}

@@ -2,93 +2,141 @@ import React, { useRef, useEffect, useState } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+
 import {
-  Landmark,
+  Building2,
   Calculator,
-  ClipboardList,
-  FileSearch,
+  ListChecks,
+  SearchCheck,
   Scale,
-  Receipt,
+  ReceiptText,
   BrainCircuit,
-  ShieldAlert,
+  ShieldCheck,
   Zap,
-  HandCoins,
+  Coins,
   Laptop,
   GraduationCap,
-  MonitorSmartphone,
-  BookOpen,
+  Smartphone,
+  BookOpenCheck,
   School,
   FileText,
   Cpu,
   Target,
   MessageCircle,
-  Sparkles,
 } from "lucide-react";
 
 import "./style.css";
-
-import { Button } from "../../components/button/button";
+import { Button, MotionButton } from "../../components/button/button";
 
 gsap.registerPlugin(ScrollTrigger);
 
-/* =========================================================
-   CTA TEXT
-   Edit these to change the tag / heading / description.
-========================================================= */
-
 const CTA_TAG = "Innovate With AI";
+
 const CTA_DESCRIPTION =
   "Build a governance-first AI strategy that improves decision-making, reduces risk, and creates measurable business impact.";
-
-/* =========================================================
-   ROTATING HEADLINES
-   The heading types out, holds briefly, deletes, then moves
-   on to the next line — add more strings here any time.
-========================================================= */
 
 const CTA_HEADLINES = [
   "Ready to Transform Your Business with AI?",
   "Scale AI Without Losing Control?",
 ];
 
-const TYPING_SPEED_MS = 45; // per character while typing
-const DELETING_SPEED_MS = 25; // per character while deleting
-const HOLD_AFTER_TYPED_MS = 1400; // pause on a finished line before it erases
-const HOLD_AFTER_DELETED_MS = 350; // pause on an empty line before the next one starts
-
-/* =========================================================
-   ADVISORY / SERVICE TAGS
-
-   Each tag has a matching lucide-react icon instead of an
-   image file — no logo assets needed. Swap the `icon`
-   component for any other lucide icon if you'd like a
-   different look: https://lucide.dev/icons
-========================================================= */
+const TYPING_SPEED_MS = 45;
+const DELETING_SPEED_MS = 25;
+const HOLD_AFTER_TYPED_MS = 1400;
+const HOLD_AFTER_DELETED_MS = 350;
 
 const TAG_ITEMS = [
-  { id: "corporateFinance", label: "Corporate Finance", icon: Landmark },
-  { id: "taxAccounting", label: "Tax Accounting", icon: Calculator },
-  { id: "projectPlanning", label: "Project Planning", icon: ClipboardList },
-  { id: "auditing", label: "Auditing", icon: FileSearch },
-  { id: "corporateLaw", label: "Corporate Law", icon: Scale },
-  { id: "corporateTax", label: "Corporate Tax", icon: Receipt },
-  { id: "aiLiteracy", label: "AI Literacy", icon: BrainCircuit },
-  { id: "riskManagement", label: "Risk Management", icon: ShieldAlert },
-  { id: "digitalTransformation", label: "Digital Transformation", icon: Zap },
-  { id: "taxAdvisory", label: "Tax Advisory", icon: HandCoins },
-  { id: "educationalTechnology", label: "Educational Technology", icon: Laptop },
-  { id: "edtech", label: "EdTech", icon: GraduationCap },
-  { id: "digitalLiteracy", label: "Digital Literacy", icon: MonitorSmartphone },
-  { id: "curriculumDevelopment", label: "Curriculum Development", icon: BookOpen },
-  { id: "schools", label: "Schools", icon: School },
-  { id: "ifrs9", label: "IFRS9", icon: FileText },
-  { id: "machineLearning", label: "Machine Learning", icon: Cpu },
-  { id: "businessStrategy", label: "Business Strategy", icon: Target },
+  {
+    id: "corporateFinance",
+    label: "Corporate Finance",
+    icon: Building2,
+  },
+  {
+    id: "taxAccounting",
+    label: "Tax Accounting",
+    icon: Calculator,
+  },
+  {
+    id: "projectPlanning",
+    label: "Project Planning",
+    icon: ListChecks,
+  },
+  {
+    id: "auditing",
+    label: "Auditing",
+    icon: SearchCheck,
+  },
+  {
+    id: "corporateLaw",
+    label: "Corporate Law",
+    icon: Scale,
+  },
+  {
+    id: "corporateTax",
+    label: "Corporate Tax",
+    icon: ReceiptText,
+  },
+  {
+    id: "aiLiteracy",
+    label: "AI Literacy",
+    icon: BrainCircuit,
+  },
+  {
+    id: "riskManagement",
+    label: "Risk Management",
+    icon: ShieldCheck,
+  },
+  {
+    id: "digitalTransformation",
+    label: "Digital Transformation",
+    icon: Zap,
+  },
+  {
+    id: "taxAdvisory",
+    label: "Tax Advisory",
+    icon: Coins,
+  },
+  {
+    id: "educationalTechnology",
+    label: "Educational Technology",
+    icon: Laptop,
+  },
+  {
+    id: "edtech",
+    label: "EdTech",
+    icon: GraduationCap,
+  },
+  {
+    id: "digitalLiteracy",
+    label: "Digital Literacy",
+    icon: Smartphone,
+  },
+  {
+    id: "curriculumDevelopment",
+    label: "Curriculum Development",
+    icon: BookOpenCheck,
+  },
+  {
+    id: "schools",
+    label: "Schools",
+    icon: School,
+  },
+  {
+    id: "ifrs9",
+    label: "IFRS9",
+    icon: FileText,
+  },
+  {
+    id: "machineLearning",
+    label: "Machine Learning",
+    icon: Cpu,
+  },
+  {
+    id: "businessStrategy",
+    label: "Business Strategy",
+    icon: Target,
+  },
 ];
-
-/* =========================================================
-   CTA COMPONENT
-========================================================= */
 
 function CTA() {
   const sectionRef = useRef(null);
@@ -96,27 +144,26 @@ function CTA() {
   const glowRef = useRef(null);
   const btnWrapRef = useRef(null);
 
-  // Stage 1
   const iconStageRef = useRef(null);
   const iconsWrapRef = useRef(null);
   const finalIconRef = useRef(null);
 
-  // Stage 2
   const ctaStageRef = useRef(null);
-
-  /* =========================================================
-     TYPEWRITER HEADING LOOP
-     Runs on its own timer, independent of scroll — types a
-     headline, holds it briefly, deletes it, then types the
-     next one, forever.
-  ========================================================= */
 
   const [headlineIndex, setHeadlineIndex] = useState(0);
   const [displayText, setDisplayText] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
 
+  /* =========================================================
+     TYPEWRITER
+  ========================================================= */
+
   useEffect(() => {
-    const currentFull = CTA_HEADLINES[headlineIndex % CTA_HEADLINES.length];
+    const currentFull =
+      CTA_HEADLINES[
+        headlineIndex % CTA_HEADLINES.length
+      ];
+
     let delay;
 
     if (!isDeleting && displayText === currentFull) {
@@ -124,48 +171,65 @@ function CTA() {
     } else if (isDeleting && displayText === "") {
       delay = HOLD_AFTER_DELETED_MS;
     } else {
-      delay = isDeleting ? DELETING_SPEED_MS : TYPING_SPEED_MS;
+      delay = isDeleting
+        ? DELETING_SPEED_MS
+        : TYPING_SPEED_MS;
     }
 
     const timeout = setTimeout(() => {
-      if (!isDeleting && displayText === currentFull) {
+      if (
+        !isDeleting &&
+        displayText === currentFull
+      ) {
         setIsDeleting(true);
         return;
       }
 
-      if (isDeleting && displayText === "") {
+      if (
+        isDeleting &&
+        displayText === ""
+      ) {
         setIsDeleting(false);
-        setHeadlineIndex((i) => (i + 1) % CTA_HEADLINES.length);
+
+        setHeadlineIndex(
+          (i) =>
+            (i + 1) %
+            CTA_HEADLINES.length
+        );
+
         return;
       }
 
       setDisplayText((prev) =>
         isDeleting
-          ? currentFull.slice(0, prev.length - 1)
-          : currentFull.slice(0, prev.length + 1)
+          ? currentFull.slice(
+              0,
+              prev.length - 1
+            )
+          : currentFull.slice(
+              0,
+              prev.length + 1
+            )
       );
     }, delay);
 
     return () => clearTimeout(timeout);
-  }, [displayText, isDeleting, headlineIndex]);
+  }, [
+    displayText,
+    isDeleting,
+    headlineIndex,
+  ]);
 
   /* =========================================================
-     SCROLL TO CONTACT
+     CONTACT
   ========================================================= */
 
   const scrollToContact = () => {
-    const section = document.getElementById("contact");
-
-    if (section) {
-      section.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
-    }
+    window.location.assign("/contact");
   };
 
   /* =========================================================
-     MAGNETIC + 3D TILT — PRIMARY BUTTON ONLY
+     MAGNETIC BUTTON
   ========================================================= */
 
   const x = useMotionValue(0);
@@ -184,15 +248,21 @@ function CTA() {
     damping: 14,
   });
 
-  const rotateX = useSpring(rawRotateX, {
-    stiffness: 150,
-    damping: 14,
-  });
+  const rotateX = useSpring(
+    rawRotateX,
+    {
+      stiffness: 150,
+      damping: 14,
+    }
+  );
 
-  const rotateY = useSpring(rawRotateY, {
-    stiffness: 150,
-    damping: 14,
-  });
+  const rotateY = useSpring(
+    rawRotateY,
+    {
+      stiffness: 150,
+      damping: 14,
+    }
+  );
 
   /* =========================================================
      CURSOR GLOW
@@ -201,25 +271,43 @@ function CTA() {
   const cursorX = useMotionValue(80);
   const cursorY = useMotionValue(80);
 
-  const [glowVisible, setGlowVisible] = useState(false);
+  const [glowVisible, setGlowVisible] =
+    useState(false);
 
   const handleMouseMove = (e) => {
     if (!btnWrapRef.current) return;
 
-    const rect = btnWrapRef.current.getBoundingClientRect();
+    const rect =
+      btnWrapRef.current.getBoundingClientRect();
 
-    const relX = e.clientX - rect.left - rect.width / 2;
-    const relY = e.clientY - rect.top - rect.height / 2;
+    const relX =
+      e.clientX -
+      rect.left -
+      rect.width / 2;
+
+    const relY =
+      e.clientY -
+      rect.top -
+      rect.height / 2;
 
     x.set(relX * 0.2);
     y.set(relY * 0.3);
 
-    cursorX.set(e.clientX - rect.left);
-    cursorY.set(e.clientY - rect.top);
+    cursorX.set(
+      e.clientX - rect.left
+    );
 
-    // 3D tilt based on cursor position within the button
-    rawRotateX.set((relY / rect.height) * -12);
-    rawRotateY.set((relX / rect.width) * 12);
+    cursorY.set(
+      e.clientY - rect.top
+    );
+
+    rawRotateX.set(
+      (relY / rect.height) * -12
+    );
+
+    rawRotateY.set(
+      (relX / rect.width) * 12
+    );
   };
 
   const handleMouseEnter = () => {
@@ -237,60 +325,85 @@ function CTA() {
   };
 
   /* =========================================================
-     GSAP ANIMATIONS
+     GSAP
   ========================================================= */
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      const iconEls = gsap.utils.toArray(".cta-integration-icon");
+      const iconEls = gsap.utils.toArray(
+        ".cta-integration-icon"
+      );
 
-      const gridEl = iconsWrapRef.current;
+      const gridEl =
+        iconsWrapRef.current;
 
-      if (!gridEl || !iconEls.length) return;
+      if (
+        !gridEl ||
+        !iconEls.length
+      ) {
+        return;
+      }
 
-      /* =====================================================
-         FIND CENTER OF GRID
-      ===================================================== */
+      const gridRect =
+        gridEl.getBoundingClientRect();
 
-      const gridRect = gridEl.getBoundingClientRect();
+      const centerX =
+        gridRect.left +
+        gridRect.width / 2;
 
-      const centerX = gridRect.left + gridRect.width / 2;
-      const centerY = gridRect.top + gridRect.height / 2;
+      const centerY =
+        gridRect.top +
+        gridRect.height / 2;
 
-      /* =====================================================
-         CALCULATE CONVERGENCE TARGETS
-      ===================================================== */
+      const convergeTargets =
+        iconEls.map((el) => {
+          const rect =
+            el.getBoundingClientRect();
 
-      const convergeTargets = iconEls.map((el) => {
-        const rect = el.getBoundingClientRect();
+          const iconCenterX =
+            rect.left +
+            rect.width / 2;
 
-        const iconCenterX = rect.left + rect.width / 2;
-        const iconCenterY = rect.top + rect.height / 2;
+          const iconCenterY =
+            rect.top +
+            rect.height / 2;
 
-        return {
-          x: centerX - iconCenterX,
-          y: centerY - iconCenterY,
-        };
-      });
+          return {
+            x:
+              centerX -
+              iconCenterX,
 
-      /* =====================================================
-         INITIAL CTA STATES
-      ===================================================== */
+            y:
+              centerY -
+              iconCenterY,
+          };
+        });
 
-      gsap.set(ctaStageRef.current, {
-        autoAlpha: 0,
-      });
+      /* INITIAL STATES */
 
-      gsap.set(".cta-content-card", {
-        scale: 0.25,
-        opacity: 0,
-      });
+      gsap.set(
+        ctaStageRef.current,
+        {
+          autoAlpha: 0,
+        }
+      );
 
-      gsap.set(finalIconRef.current, {
-        opacity: 0,
-        scale: 0.6,
-        rotateY: -90,
-      });
+      gsap.set(
+        ".cta-content-card",
+        {
+          scale: 0.25,
+          opacity: 0,
+        }
+      );
+
+      gsap.set(
+        finalIconRef.current,
+        {
+          opacity: 0,
+          scale: 0.6,
+          rotateY: -90,
+        }
+      );
 
       gsap.set(".cta-tag", {
         opacity: 0,
@@ -307,56 +420,72 @@ function CTA() {
         y: 20,
       });
 
-      gsap.set(".cta-buttons-col", {
-        opacity: 0,
-        y: 20,
-      });
+      gsap.set(
+        ".cta-buttons-col",
+        {
+          opacity: 0,
+          y: 20,
+        }
+      );
 
       /* =====================================================
-         MASTER SCROLL TIMELINE
+         MASTER TIMELINE
       ===================================================== */
 
-      const masterTl = gsap.timeline({
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top top",
-          end: "+=260%",
-          scrub: 1,
-          pin: true,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-        },
-      });
+      const masterTl =
+        gsap.timeline({
+          scrollTrigger: {
+            trigger:
+              sectionRef.current,
+
+            start: "top top",
+
+            end: "+=260%",
+
+            scrub: 1,
+
+            pin: true,
+
+            anticipatePin: 1,
+
+            invalidateOnRefresh: true,
+          },
+        });
 
       /* =====================================================
-         STAGE 1
-         BOXES APPEAR
+         1. ICONS APPEAR
       ===================================================== */
 
-      masterTl.from(iconEls, {
-        opacity: 0,
-        y: 40,
-        scale: 0.8,
+      masterTl.from(
+        iconEls,
+        {
+          opacity: 0,
+          y: 40,
+          scale: 0.8,
 
-        stagger: {
-          each: 0.03,
-          from: "random",
-        },
+          stagger: {
+            each: 0.03,
+            from: "random",
+          },
 
-        duration: 0.5,
+          duration: 0.5,
 
-        ease: "power2.out",
-      });
+          ease: "power2.out",
+        }
+      );
 
       /* =====================================================
-         BOXES CONVERGE TO CENTER
+         2. ICONS CONVERGE
       ===================================================== */
 
       masterTl.to(
         iconEls,
         {
-          x: (i) => convergeTargets[i].x,
-          y: (i) => convergeTargets[i].y,
+          x: (i) =>
+            convergeTargets[i].x,
+
+          y: (i) =>
+            convergeTargets[i].y,
 
           scale: 0.2,
 
@@ -375,8 +504,7 @@ function CTA() {
       );
 
       /* =====================================================
-         FINAL PREVIEW CARD — 3D flip reveal
-         All the small icon cards converge into this one card.
+         3. TAX ADVISORY CARD APPEARS
       ===================================================== */
 
       masterTl.fromTo(
@@ -399,33 +527,39 @@ function CTA() {
       );
 
       /* =====================================================
-         FINAL CARD SMALL PULSE
+         4. SMALL CARD PULSE
       ===================================================== */
 
-      masterTl.to(finalIconRef.current, {
-        scale: 1.04,
+      masterTl.to(
+        finalIconRef.current,
+        {
+          scale: 1.04,
 
-        duration: 0.3,
+          duration: 0.3,
 
-        ease: "sine.inOut",
-      });
+          ease: "sine.inOut",
+        }
+      );
 
       /* =====================================================
-         FINAL CARD FADE OUT
+         5. CARD DISAPPEARS
       ===================================================== */
 
-      masterTl.to(finalIconRef.current, {
-        opacity: 0,
-        scale: 0.7,
-        rotateY: 90,
+      masterTl.to(
+        finalIconRef.current,
+        {
+          opacity: 0,
+          scale: 0.7,
+          rotateY: 90,
 
-        duration: 0.4,
+          duration: 0.4,
 
-        ease: "power2.in",
-      });
+          ease: "power2.in",
+        }
+      );
 
       /* =====================================================
-         STAGE 1 FADE OUT
+         6. ICON STAGE OUT
       ===================================================== */
 
       masterTl.to(
@@ -441,7 +575,7 @@ function CTA() {
       );
 
       /* =====================================================
-         CTA CONTENT FADE IN
+         7. CTA STAGE IN
       ===================================================== */
 
       masterTl.to(
@@ -457,7 +591,7 @@ function CTA() {
       );
 
       /* =====================================================
-         CTA CARD "OPENS" FROM THE CONVERGED ICON POINT
+         8. CTA CARD
       ===================================================== */
 
       masterTl.to(
@@ -474,7 +608,7 @@ function CTA() {
       );
 
       /* =====================================================
-         CTA TAG
+         9. TAG
       ===================================================== */
 
       masterTl.to(
@@ -491,10 +625,7 @@ function CTA() {
       );
 
       /* =====================================================
-         HEADING
-         Simple fade + rise, same as the tag/description, so
-         it always ends up fully visible instead of relying on
-         a per-character scroll-scrubbed reveal.
+         10. HEADING
       ===================================================== */
 
       masterTl.to(
@@ -511,7 +642,7 @@ function CTA() {
       );
 
       /* =====================================================
-         DESCRIPTION
+         11. DESCRIPTION
       ===================================================== */
 
       masterTl.to(
@@ -528,7 +659,7 @@ function CTA() {
       );
 
       /* =====================================================
-         BUTTONS COLUMN (both primary + secondary)
+         12. BUTTONS
       ===================================================== */
 
       masterTl.to(
@@ -545,60 +676,67 @@ function CTA() {
       );
 
       /* =====================================================
-         AMBIENT GLOW
+         BUTTON GLOW
       ===================================================== */
 
       if (glowRef.current) {
-        gsap.to(glowRef.current, {
-          scale: 1.25,
+        gsap.to(
+          glowRef.current,
+          {
+            scale: 1.25,
 
-          opacity: 0.5,
+            opacity: 0.5,
 
-          duration: 2,
+            duration: 2,
 
-          ease: "sine.inOut",
+            ease: "sine.inOut",
 
-          repeat: -1,
+            repeat: -1,
 
-          yoyo: true,
-        });
+            yoyo: true,
+          }
+        );
       }
 
       /* =====================================================
          ORB ONE
       ===================================================== */
 
-      gsap.to(".cta-orb-one", {
-        x: 30,
+      gsap.to(
+        ".cta-orb-one",
+        {
+          x: 30,
+          y: 20,
 
-        y: 20,
+          duration: 8,
 
-        duration: 8,
+          ease: "sine.inOut",
 
-        ease: "sine.inOut",
+          repeat: -1,
 
-        repeat: -1,
-
-        yoyo: true,
-      });
+          yoyo: true,
+        }
+      );
 
       /* =====================================================
          ORB TWO
       ===================================================== */
 
-      gsap.to(".cta-orb-two", {
-        x: -25,
+      gsap.to(
+        ".cta-orb-two",
+        {
+          x: -25,
+          y: -15,
 
-        y: -15,
+          duration: 9,
 
-        duration: 9,
+          ease: "sine.inOut",
 
-        ease: "sine.inOut",
+          repeat: -1,
 
-        repeat: -1,
-
-        yoyo: true,
-      });
+          yoyo: true,
+        }
+      );
     }, sectionRef);
 
     return () => {
@@ -606,92 +744,101 @@ function CTA() {
     };
   }, []);
 
-  /* =========================================================
-     JSX
-  ========================================================= */
-
   return (
-    <section className="cta-section" ref={sectionRef}>
-
+    <section
+      className="cta-section"
+      data-cursor-bg="golden"
+      ref={sectionRef}
+    >
       {/* =====================================================
-          STAGE 1 — ADVISORY ICON GRID
+          STAGE 1 — ICONS
       ===================================================== */}
 
-      <div className="cta-stage cta-stage-icons" ref={iconStageRef}>
-
+      <div
+        className="cta-stage cta-stage-icons"
+        ref={iconStageRef}
+      >
         <div className="cta-intro-overlay" />
 
-        <div className="cta-integration-grid" ref={iconsWrapRef}>
-
+        <div
+          className="cta-integration-grid"
+          ref={iconsWrapRef}
+        >
           {TAG_ITEMS.map((tag) => {
-            const IconComponent = tag.icon;
+            const IconComponent =
+              tag.icon;
 
             return (
-              <div className="cta-integration-icon" key={tag.id}>
+              <div
+                className="cta-integration-icon"
+                key={tag.id}
+              >
                 <IconComponent
                   className="cta-integration-icon-svg"
                   aria-label={tag.label}
                 />
+
                 <span className="cta-integration-icon-label">
                   {tag.label}
                 </span>
               </div>
             );
           })}
-
         </div>
 
         {/* =================================================
-            FINAL PREVIEW CARD
-            All the small cards converge into this single card
-            right before it opens into the real CTA.
+            FINAL CARD
         ================================================= */}
 
-        <div className="cta-final-icon" ref={finalIconRef}>
-          <Sparkles className="cta-final-icon-svg" />
-        </div>
+        <div
+          className="cta-final-icon"
+          ref={finalIconRef}
+        >
+          <Coins className="cta-final-icon-svg" />
 
+          <span className="cta-final-icon-label">
+            Tax Advisory
+          </span>
+        </div>
       </div>
 
       {/* =====================================================
-          STAGE 2 — REAL CTA CONTENT
-          White card: text on the left, stacked buttons on
-          the right (no bg photo, orbs only).
+          STAGE 2 — CTA
       ===================================================== */}
 
-      <div className="cta-stage cta-stage-content" ref={ctaStageRef}>
-
-        {/* Ambient Orbs */}
-
+      <div
+        className="cta-stage cta-stage-content"
+        ref={ctaStageRef}
+      >
         <div className="cta-orb cta-orb-one" />
+
         <div className="cta-orb cta-orb-two" />
 
-        {/* =================================================
-            CTA CARD
-        ================================================= */}
-
         <div className="cta-content-card">
+          {/* TEXT */}
 
           <div className="cta-content-text">
+            <span className="cta-tag">
+              {CTA_TAG}
+            </span>
 
-            <span className="cta-tag">{CTA_TAG}</span>
-
-            <h2 className="cta-heading" ref={headingRef}>
+            <h2
+              className="cta-heading"
+              ref={headingRef}
+            >
               {displayText}
+
               <span className="cta-heading-cursor" />
             </h2>
 
-            <p className="cta-description">{CTA_DESCRIPTION}</p>
-
+            <p className="cta-description">
+              {CTA_DESCRIPTION}
+            </p>
           </div>
 
+          {/* BUTTONS */}
+
           <div className="cta-buttons-col">
-
-            {/* =============================================
-                PRIMARY BUTTON — indigo gradient,
-                magnetic + 3D tilt
-            ============================================= */}
-
             <motion.div
               ref={btnWrapRef}
               className="cta-button-wrap"
@@ -701,51 +848,71 @@ function CTA() {
                 rotateX,
                 rotateY,
               }}
-              onMouseMove={handleMouseMove}
-              onMouseEnter={handleMouseEnter}
-              onMouseLeave={handleMouseLeave}
-              whileHover={{ scale: 1.04 }}
-              whileTap={{ scale: 0.96 }}
+              onMouseMove={
+                handleMouseMove
+              }
+              onMouseEnter={
+                handleMouseEnter
+              }
+              onMouseLeave={
+                handleMouseLeave
+              }
+              whileHover={{
+                scale: 1.04,
+              }}
+              whileTap={{
+                scale: 0.96,
+              }}
               transition={{
                 type: "spring",
                 stiffness: 300,
                 damping: 15,
               }}
             >
+              <div
+                className="cta-button-glow"
+                ref={glowRef}
+              />
 
-              {/* Button Glow */}
-              <div className="cta-button-glow" ref={glowRef} />
-
-              {/* Cursor Glow */}
               <motion.div
                 className="cta-cursor-glow"
                 style={{
                   x: cursorX,
                   y: cursorY,
-                  opacity: glowVisible ? 1 : 0,
+                  opacity:
+                    glowVisible
+                      ? 1
+                      : 0,
                 }}
                 transition={{
-                  opacity: { duration: 0.25 },
+                  opacity: {
+                    duration: 0.25,
+                  },
                 }}
               />
 
-              {/* Actual Button */}
-              <Button variant="cta-primary" onClick={scrollToContact}>
+              <Button
+                variant="cta-primary"
+                onClick={
+                  scrollToContact
+                }
+              >
                 Book Consultation
               </Button>
-
             </motion.div>
 
-            {/* =============================================
-                SECONDARY BUTTON — white pill with icon
-            ============================================= */}
-
-            <motion.button
+            <MotionButton
               type="button"
               className="cta-button-secondary"
-              onClick={scrollToContact}
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
+              onClick={
+                scrollToContact
+              }
+              whileHover={{
+                scale: 1.03,
+              }}
+              whileTap={{
+                scale: 0.97,
+              }}
               transition={{
                 type: "spring",
                 stiffness: 300,
@@ -753,15 +920,13 @@ function CTA() {
               }}
             >
               <MessageCircle className="cta-button-secondary-icon" />
-              Consult with an AI Governance Strategist
-            </motion.button>
 
+              Consult with an AI
+              Governance Strategist
+            </MotionButton>
           </div>
-
         </div>
-
       </div>
-
     </section>
   );
 }

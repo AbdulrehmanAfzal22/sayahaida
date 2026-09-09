@@ -74,7 +74,7 @@ const Services = () => {
 
   return (
     <div className="servicesPinWrapper" ref={wrapperRef}>
-      <section id="services" className="section">
+      <section id="services" className="section" data-cursor-bg="golden">
         <div className="header1">
           <h2 className="title">Features</h2>
           <p className="subtitle">

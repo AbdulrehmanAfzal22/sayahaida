@@ -48,7 +48,7 @@ import oxf from "../assets/oxf.jpeg";
 // =========================================================
 
 import km2 from "../assets/km2.jpeg";
-import ab from "../assets/ab.jpeg";
+import about from "../assets/about.jpeg";
 
 // =========================================================
 // CTA IMAGE
@@ -90,6 +90,16 @@ import apple from "../assets/logos/apple.png";
 import orbitalVideo from "../assets/orbital.mp4";
 import magnusVideo from "../assets/magnus.mp4";
 import simforeVideo from "../assets/simfore.mp4";
+
+// =========================================================
+// COMPETITOR / JOURNEY VIDEOS
+// =========================================================
+
+import journeyVideoD from "../assets/d.mp4";
+import journeyVideoE from "../assets/e.mp4";
+import journeyVideoC from "../assets/c.mp4";
+import journeyVideoA from "../assets/a.mp4";
+import journeyVideoB from "../assets/b.mp4";
 
 // =========================================================
 // SECTION BACKGROUND VIDEOS
@@ -147,7 +157,7 @@ export const images = {
   // =======================================================
 
   km2,
-  ab,
+  about,
   bg,
 
   // =======================================================
@@ -215,4 +225,12 @@ export const serviceVideos = {
   sv2,
   sv9,
   sv11,
+};
+
+export const journeyVideos = {
+  a: journeyVideoD,
+  e: journeyVideoB,
+  c: journeyVideoC,
+  d: journeyVideoA,
+  b: journeyVideoE,
 };

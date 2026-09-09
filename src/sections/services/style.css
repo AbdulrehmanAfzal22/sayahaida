@@ -1,16 +1,29 @@
 .section {
-  --color-accent: #6C5CE7;
-  --color-accent-dark: #4B3FD1;
+
+  --color-accent: var(--color-gold);
+
+  --color-accent-dark: var(--color-gold);
+
   --color-text-dark: #1B1345;
+
   width: 100%;
+
   height: 100vh;
+
   box-sizing: border-box;
+
   display: flex;
+
   flex-direction: column;
+
   justify-content: center;
+
   padding: 70px 0 24px;
+
   font-family: var(--font-serif);
+
   overflow: hidden;
+
 }
 
 .section * {
@@ -29,14 +42,13 @@
 .title {
   font-size: 52px;
   font-weight: 700;
-  background: linear-gradient(90deg, var(--color-text-dark) 30%, var(--color-accent) 100%);
+  background: linear-gradient(90deg, var(--color-gold) 30%, var(--color-gold-light) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   margin: 0 0 12px;
   line-height: 1.1;
 }
-
 
 
 .subtitle {
@@ -94,11 +106,17 @@
 }
 
 .slideTitle {
+
   font-size: 54px;
+
   font-weight: 700;
-  color: var(--color-text-dark);
+
+  color: #0b3335;
+
   margin: 0 0 18px;
+
   line-height: 1.08;
+
 }
 
 .slideDesc {

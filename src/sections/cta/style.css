@@ -1,40 +1,49 @@
 /* =========================================================
-   CTA VARIABLES
-   Indigo/purple theme (matches the "Every tool your
-   business needs to grow" reference palette).
+   GOLD / CREAM THEME
+   Screenshot inspired
 ========================================================= */
 
 :root {
-  --cta-bg: #ffffff;
-  --cta-white: #ffffff;
-  --cta-heading-dark: #1c1633;
-  --cta-muted: #5c5a72;
+  --cta-bg: #f4ede1;
 
-  --cta-purple: #6d5bd8;
-  --cta-purple-dark: #4c3fb0;
-  --cta-purple-light: #8b7cf0;
+  --cta-white: var(--color-surface-light);
 
-  --cta-accent: #6d5bd8;
-  --cta-accent-dark: #4c3fb0;
+  --cta-card: var(--color-surface-white);
 
-  /* Primary button — solid indigo gradient */
-  --cta-btn-start: #6d5bd8;
-  --cta-btn-end: #4c3fb0;
-  --cta-btn-hover-start: #7a68e6;
-  --cta-btn-hover-end: #5747c4;
+  --cta-heading-dark: #3b2a17;
+
+  --cta-muted: #75634a;
+
+  --cta-gold: var(--color-gold-warm);
+
+  --cta-gold-dark: #9b641f;
+
+  --cta-gold-light: #d9a75a;
+
+  --cta-green: #2f6a57;
+
+  --cta-green-dark: var(--color-green-deep-dark);
+  
+  --cta-green-light: var(--color-green-light);
+
+  --cta-shadow: rgba(
+    155,
+    100,
+    31,
+    0.15
+  );
 }
 
 
 /* =========================================================
-   CTA SECTION — pinned outer wrapper
-   Both stages below are absolutely positioned inside this,
-   stacked on top of each other, so they crossfade in place.
+   MAIN SECTION
 ========================================================= */
 
 .cta-section {
   position: relative;
 
   width: 100%;
+
   height: 100vh;
 
   overflow: hidden;
@@ -42,188 +51,447 @@
   perspective: 1400px;
 
   isolation: isolate;
-}
 
-.cta-stage {
-  position: absolute;
-  inset: 0;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  width: 100%;
-  height: 100%;
+  background: var(--cta-bg);
 }
 
 
 /* =========================================================
-   STAGE 1: ICON CONVERGENCE
-   Purple/indigo theme, matching the reference palette.
+   STAGES
+========================================================= */
+
+.cta-stage {
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+
+  height: 100%;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+}
+
+
+/* =========================================================
+   ICON STAGE
 ========================================================= */
 
 .cta-stage-icons {
-  background: #ffffff;
-
   z-index: 2;
+
+  background:
+    radial-gradient(
+      circle at center,
+      #fffaf1 0%,
+      #f7efe2 42%,
+      #f4ede1 75%
+    );
 }
 
 .cta-intro-overlay {
   position: absolute;
-  inset: 0;
 
-  background: radial-gradient(
-    circle at center,
-    transparent 40%,
-    rgba(76, 63, 176, 0.06) 100%
-  );
+  inset: 0;
 
   z-index: 1;
 
   pointer-events: none;
+
+  background:
+    radial-gradient(
+      circle at center,
+      transparent 30%,
+      rgba(
+        193,
+        133,
+        47,
+        0.035
+      ) 60%,
+      rgba(
+        155,
+        100,
+        31,
+        0.07
+      ) 100%
+    );
 }
 
-/* ---------------------------------------------------------
+
+/* =========================================================
    ICON GRID
---------------------------------------------------------- */
+========================================================= */
 
 .cta-integration-grid {
   position: relative;
 
   z-index: 2;
 
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 22px;
+  width: min(
+    900px,
+    90%
+  );
 
   max-width: 900px;
-  width: 90%;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(6, 1fr);
+
+  gap: 22px;
 
   margin-top: 60px;
 }
 
+
+/* =========================================================
+   ICON CARD — no border
+========================================================= */
+
 .cta-integration-icon {
+  position: relative;
+
   aspect-ratio: 1 / 1;
+
+  min-width: 0;
 
   border-radius: 20px;
 
-  background: #ffffff;
+  background:
+    linear-gradient(
+      145deg,
+      #fffefa,
+      #fffaf2
+    );
 
   display: flex;
+
   flex-direction: column;
+
   align-items: center;
+
   justify-content: center;
-  gap: 8px;
+
+  gap: 9px;
 
   padding: 10px;
 
-  box-shadow: 0 8px 24px rgba(76, 63, 176, 0.08);
+  border: none;
+
+  box-shadow:
+    0 10px 30px
+    rgba(
+      155,
+      100,
+      31,
+      0.10
+    ),
+
+    inset 0 1px 0
+    rgba(
+      255,
+      255,
+      255,
+      0.9
+    );
 
   overflow: hidden;
 
-  will-change: transform, opacity;
+  will-change:
+    transform,
+    opacity;
+
+  transition:
+    box-shadow 0.35s ease,
+    background 0.35s ease;
 }
+
+.cta-integration-icon::before {
+  content: "";
+
+  position: absolute;
+
+  width: 90px;
+
+  height: 90px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(
+        193,
+        133,
+        47,
+        0.08
+      ),
+      transparent 70%
+    );
+
+  pointer-events: none;
+}
+
+.cta-integration-icon:hover {
+  background:
+    linear-gradient(
+      145deg,
+      #ffffff,
+      #fff8eb
+    );
+
+  box-shadow:
+    0 18px 40px
+    rgba(
+      155,
+      100,
+      31,
+      0.17
+    );
+}
+
+
+/* =========================================================
+   ICON
+========================================================= */
 
 .cta-integration-icon-svg {
+  position: relative;
+
+  z-index: 2;
+
   width: 30px;
+
   height: 30px;
 
-  color: var(--cta-purple);
-
-  stroke-width: 1.75;
-
   flex-shrink: 0;
+
+  color:
+    var(--cta-gold);
+
+  stroke-width: 1.8;
+
+  filter:
+    drop-shadow(
+      0 4px 8px
+      rgba(
+        155,
+        100,
+        31,
+        0.13
+      )
+    );
 }
 
+
+/* =========================================================
+   LABEL
+========================================================= */
+
 .cta-integration-icon-label {
-  color: var(--cta-purple-dark);
+  position: relative;
+
+  z-index: 2;
+
+  max-width: 100%;
+
+  color:
+    var(--cta-gold-dark);
 
   font-size: 11px;
+
   font-weight: 600;
+
+  line-height: 1.25;
 
   text-align: center;
 
-  line-height: 1.25;
+  overflow-wrap: break-word;
 }
 
-@media (max-width: 700px) {
-  .cta-integration-grid {
-    grid-template-columns: repeat(4, 1fr);
-    gap: 14px;
-  }
 
-  .cta-integration-icon-svg {
-    width: 22px;
-    height: 22px;
-  }
-
-  .cta-integration-icon-label {
-    font-size: 9px;
-  }
-
-  .cta-final-icon {
-    width: 130px;
-    height: 115px;
-  }
-}
-
-/* ---------------------------------------------------------
-   FINAL PREVIEW CARD
-   The point all the small icon cards converge into, right
-   before it "opens" into the real CTA card.
---------------------------------------------------------- */
+/* =========================================================
+   FINAL TAX ADVISORY CARD — no border
+========================================================= */
 
 .cta-final-icon {
   position: absolute;
 
-  z-index: 4;
+  z-index: 5;
 
-  width: 190px;
-  height: 165px;
+  width: 158px;
 
-  border-radius: 22px;
+  height: 158px;
 
-  background: #ffffff;
+  border-radius: 24px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #fffefa 0%,
+      var(--color-surface-light) 100%
+    );
 
   display: flex;
+
+  flex-direction: column;
+
   align-items: center;
+
   justify-content: center;
 
-  box-shadow: 0 25px 70px rgba(76, 29, 149, 0.25);
+  gap: 13px;
+
+  border: none;
+
+  box-shadow:
+    0 18px 42px
+    rgba(
+      155,
+      100,
+      31,
+      0.13
+    ),
+
+    0 0 0 1px
+    rgba(
+      255,
+      255,
+      255,
+      0.75
+    ) inset;
 
   opacity: 0;
 
   transform-style: preserve-3d;
+
   backface-visibility: hidden;
-}
 
-.cta-final-icon-svg {
-  width: 36px;
-  height: 36px;
-
-  color: var(--cta-purple);
-
-  stroke-width: 1.75;
+  overflow: hidden;
 }
 
 
 /* =========================================================
-   STAGE 2: REAL CTA CONTENT
-   Plain white page background + centered white card.
-   No photo background, no dark overlay, no lilac tint.
+   FINAL CARD SOFT GLOW
+========================================================= */
+
+.cta-final-icon::before {
+  content: "";
+
+  position: absolute;
+
+  width: 125px;
+
+  height: 125px;
+
+  left: 50%;
+
+  top: 50%;
+
+  transform:
+    translate(-50%, -50%);
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(
+        47,
+        106,
+        87,
+        0.16
+      ),
+      transparent 70%
+    );
+
+  filter: blur(16px);
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   FINAL CARD ICON
+========================================================= */
+
+.cta-final-icon-svg {
+  position: relative;
+
+  z-index: 2;
+
+  width: 36px;
+
+  height: 36px;
+
+  color:
+    var(--cta-gold);
+
+  stroke-width: 1.75;
+
+  filter:
+    drop-shadow(
+      0 4px 8px
+      rgba(
+        155,
+        100,
+        31,
+        0.16
+      )
+    );
+}
+
+
+/* =========================================================
+   FINAL CARD TEXT
+========================================================= */
+
+.cta-final-icon-label {
+  position: relative;
+
+  z-index: 2;
+
+  color:
+    var(--cta-gold-dark);
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  line-height: 1.2;
+
+  text-align: center;
+
+  letter-spacing: 0.01em;
+}
+
+
+/* =========================================================
+   CTA CONTENT STAGE
 ========================================================= */
 
 .cta-stage-content {
   z-index: 3;
+
   isolation: isolate;
 
-  background: #ffffff;
+  background:
+    radial-gradient(
+      circle at center,
+      #fffaf2 0%,
+      #f6eee2 58%,
+      #f4ede1 100%
+    );
 }
 
 
 /* =========================================================
-   ORBS
-   Soft indigo blur circles behind the card.
+   AMBIENT ORBS
 ========================================================= */
 
 .cta-orb {
@@ -237,44 +505,57 @@
 
   z-index: 1;
 
-  will-change: transform;
+  will-change:
+    transform;
 }
 
 .cta-orb-one {
   width: 460px;
+
   height: 460px;
 
   right: -160px;
+
   top: -80px;
 
-  background: radial-gradient(
-    circle,
-    rgba(109, 91, 216, 0.22),
-    transparent 70%
-  );
+  background:
+    radial-gradient(
+      circle,
+      rgba(
+        193,
+        133,
+        47,
+        0.18
+      ),
+      transparent 70%
+    );
 }
 
 .cta-orb-two {
   width: 380px;
+
   height: 380px;
 
   left: -180px;
+
   bottom: -140px;
 
-  background: radial-gradient(
-    circle,
-    rgba(76, 63, 176, 0.18),
-    transparent 70%
-  );
+  background:
+    radial-gradient(
+      circle,
+      rgba(
+        47,
+        106,
+        87,
+        0.2
+      ),
+      transparent 70%
+    );
 }
 
 
 /* =========================================================
-   CTA CARD
-   Plain white card, text on the left, buttons stacked
-   on the right — matches the "Ready to Transform" layout.
-   Background is flat white now, with an inner shade so the
-   card still has depth without relying on a colored gradient.
+   MAIN CTA CARD — no border, gold-dominant gradient with green corner
 ========================================================= */
 
 .cta-content-card {
@@ -283,17 +564,21 @@
   z-index: 3;
 
   width: 94%;
+
   max-width: 1320px;
 
-  /* Fixed proportions (matches the reference screenshot) so the
-     card never grows or shrinks as the headline types/deletes. */
   aspect-ratio: 3.34 / 1;
+
   box-sizing: border-box;
+
   overflow: hidden;
 
   display: flex;
+
   flex-direction: row;
+
   align-items: center;
+
   justify-content: space-between;
 
   gap: 48px;
@@ -302,27 +587,48 @@
 
   border-radius: 28px;
 
-  /* Diagonal white -> the site's own dark navy/purple background
-     color (sampled from the hero section), same shading technique
-     as the reference but using the real brand background color. */
-  background: linear-gradient(
-    120deg,
-    #ffffff 0%,
-    #ffffff 52%,
-    #453c74 80%,
-    #211a3f 100%
-  );
+  background:
+    linear-gradient(
+      115deg,
+      var(--color-surface-light) 0%,
+      #faf3e8 30%,
+      #f0dfc1 58%,
+      #d3a45e 85%,
+      #6f9484 100%
+    );
+
+  border: none;
 
   box-shadow:
-    0 30px 80px rgba(76, 63, 176, 0.16),
-    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    0 30px 80px
+    rgba(
+      155,
+      100,
+      31,
+      0.15
+    ),
+
+    inset 0 1px 0
+    rgba(
+      255,
+      255,
+      255,
+      0.8
+    );
 
   transform-style: preserve-3d;
 }
 
+
+/* =========================================================
+   TEXT
+========================================================= */
+
 .cta-content-text {
   display: flex;
+
   flex-direction: column;
+
   align-items: flex-start;
 
   text-align: left;
@@ -338,6 +644,8 @@
 .cta-tag {
   display: inline-block;
 
+  margin-bottom: 14px;
+
   font-size: 11px;
 
   font-weight: 700;
@@ -346,16 +654,13 @@
 
   text-transform: uppercase;
 
-  color: var(--cta-purple);
-
-  margin-bottom: 14px;
-
-  opacity: 1;
+  color:
+    var(--cta-green-dark);
 }
 
 
 /* =========================================================
-   HEADING
+   HEADING — typewriter text green
 ========================================================= */
 
 .cta-heading {
@@ -365,11 +670,12 @@
 
   max-width: 560px;
 
-  font-size: clamp(
-    28px,
-    3.4vw,
-    42px
-  );
+  font-size:
+    clamp(
+      28px,
+      3.4vw,
+      42px
+    );
 
   font-weight: 700;
 
@@ -377,26 +683,47 @@
 
   letter-spacing: -0.02em;
 
-  color: var(--cta-heading-dark);
+  color:
+    var(--cta-green-dark);
 
   transform-style: preserve-3d;
 }
 
+
+/* =========================================================
+   TYPEWRITER CURSOR — green
+========================================================= */
+
 .cta-heading-cursor {
   display: inline-block;
+
   width: 3px;
+
   height: 0.85em;
+
   vertical-align: -0.08em;
+
   margin-left: 4px;
 
-  background: var(--cta-purple);
+  background:
+    var(--cta-green);
 
-  animation: cta-cursor-blink 0.85s steps(1) infinite;
+  animation:
+    cta-cursor-blink
+    0.85s steps(1)
+    infinite;
 }
 
 @keyframes cta-cursor-blink {
-  0%, 49% { opacity: 1; }
-  50%, 100% { opacity: 0; }
+  0%,
+  49% {
+    opacity: 1;
+  }
+
+  50%,
+  100% {
+    opacity: 0;
+  }
 }
 
 
@@ -413,17 +740,20 @@
 
   line-height: 1.65;
 
-  color: var(--cta-muted);
+  color:
+    var(--cta-muted);
 }
 
 
 /* =========================================================
-   BUTTONS COLUMN
+   BUTTON COLUMN
 ========================================================= */
 
 .cta-buttons-col {
   display: flex;
+
   flex-direction: column;
+
   align-items: stretch;
 
   gap: 14px;
@@ -436,9 +766,6 @@
 
 /* =========================================================
    PRIMARY BUTTON WRAPPER
-   perspective inherited from .cta-section so the 3D tilt
-   (rotateX / rotateY, applied via framer-motion in JS)
-   actually reads as a tilt rather than a flat skew.
 ========================================================= */
 
 .cta-button-wrap {
@@ -447,6 +774,7 @@
   display: flex;
 
   align-items: center;
+
   justify-content: center;
 
   z-index: 4;
@@ -454,71 +782,134 @@
   transform-style: preserve-3d;
 }
 
+
+/* =========================================================
+   PRIMARY BUTTON
+========================================================= */
+
 .cta-button-wrap button,
 .cta-button-wrap .cta-primary {
   width: 100%;
 
-  background: linear-gradient(135deg, var(--cta-btn-start), var(--cta-btn-end)) !important;
+  background:
+    linear-gradient(
+      135deg,
+      var(--cta-gold),
+      var(--cta-gold-dark)
+    ) !important;
+
   border: none !important;
-  color: var(--cta-white) !important;
 
-  box-shadow: 0 12px 30px rgba(76, 63, 176, 0.35);
+  color:
+    var(--cta-white) !important;
 
-  transition: background 0.35s ease, box-shadow 0.35s ease;
+  box-shadow:
+    0 12px 30px
+    rgba(
+      155,
+      100,
+      31,
+      0.28
+    );
+
+  transition:
+    background 0.35s ease,
+    box-shadow 0.35s ease;
 }
 
 .cta-button-wrap button:hover,
 .cta-button-wrap .cta-primary:hover {
-  background: linear-gradient(135deg, var(--cta-btn-hover-start), var(--cta-btn-hover-end)) !important;
+  background:
+    linear-gradient(
+      135deg,
+      #d39a43,
+      #a96f24
+    ) !important;
 
-  box-shadow: 0 16px 38px rgba(76, 63, 176, 0.45);
+  box-shadow:
+    0 16px 38px
+    rgba(
+      155,
+      100,
+      31,
+      0.35
+    );
 }
 
 
 /* =========================================================
-   SECONDARY BUTTON
-   White pill with a chat icon, sits under the primary
-   button — matches the reference's second CTA.
+   SECONDARY BUTTON — no border
 ========================================================= */
 
 .cta-button-secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-
   width: 100%;
+
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 10px;
 
   padding: 16px 26px;
 
   border-radius: 999px;
-  border: 1px solid rgba(76, 63, 176, 0.14);
 
-  background: #ffffff;
+  border: none;
 
-  color: var(--cta-heading-dark);
+  background:
+    var(--color-surface-light);
+
+  color:
+    var(--cta-heading-dark);
 
   font-size: 14px;
+
   font-weight: 700;
 
   cursor: pointer;
 
-  box-shadow: 0 10px 24px rgba(76, 63, 176, 0.10);
+  box-shadow:
+    0 10px 24px
+    rgba(
+      155,
+      100,
+      31,
+      0.10
+    );
 
-  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+  transition:
+    box-shadow 0.3s ease,
+    background 0.3s ease;
 }
 
 .cta-button-secondary:hover {
-  border-color: rgba(76, 63, 176, 0.28);
+  background:
+    #fffaf1;
 
-  box-shadow: 0 14px 30px rgba(76, 63, 176, 0.16);
+  box-shadow:
+    0 14px 30px
+    rgba(
+      47,
+      106,
+      87,
+      0.15
+    );
 }
+
+
+/* =========================================================
+   SECONDARY ICON — green
+========================================================= */
 
 .cta-button-secondary-icon {
   width: 18px;
+
   height: 18px;
 
-  color: var(--cta-purple);
+  color:
+    var(--cta-green);
 
   flex-shrink: 0;
 }
@@ -535,11 +926,17 @@
 
   border-radius: 999px;
 
-  background: radial-gradient(
-    circle,
-    rgba(109, 91, 216, 0.45),
-    transparent 70%
-  );
+  background:
+    radial-gradient(
+      circle,
+      rgba(
+        193,
+        133,
+        47,
+        0.40
+      ),
+      transparent 70%
+    );
 
   filter: blur(18px);
 
@@ -563,21 +960,30 @@
   position: absolute;
 
   top: 0;
+
   left: 0;
 
   width: 160px;
+
   height: 160px;
 
   margin-top: -80px;
+
   margin-left: -80px;
 
   border-radius: 50%;
 
-  background: radial-gradient(
-    circle,
-    rgba(139, 124, 240, 0.5),
-    transparent 70%
-  );
+  background:
+    radial-gradient(
+      circle,
+      rgba(
+        217,
+        167,
+        90,
+        0.45
+      ),
+      transparent 70%
+    );
 
   filter: blur(20px);
 
@@ -591,29 +997,47 @@
    TABLET
 ========================================================= */
 
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
+  .cta-content-card {
+    gap: 30px;
 
+    padding: 40px;
+  }
+
+  .cta-buttons-col {
+    min-width: 280px;
+  }
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 900px) {
   .cta-section {
     min-height: 70vh;
   }
 
   .cta-content-card {
     flex-direction: column;
+
     align-items: stretch;
 
     aspect-ratio: unset;
+
     height: auto;
-    overflow: visible;
 
     padding: 40px 32px;
 
-    gap: 32px;
+    gap: 30px;
   }
 
   .cta-content-text {
     max-width: 100%;
 
     text-align: center;
+
     align-items: center;
   }
 
@@ -627,11 +1051,13 @@
 
   .cta-buttons-col {
     width: 100%;
+
     min-width: 0;
   }
 
   .cta-orb-one {
     width: 360px;
+
     height: 360px;
 
     right: -150px;
@@ -639,6 +1065,7 @@
 
   .cta-orb-two {
     width: 300px;
+
     height: 300px;
 
     left: -150px;
@@ -650,8 +1077,55 @@
    MOBILE
 ========================================================= */
 
-@media (max-width: 480px) {
+@media (max-width: 700px) {
+  .cta-integration-grid {
+    grid-template-columns:
+      repeat(4, 1fr);
 
+    gap: 14px;
+
+    width: 92%;
+  }
+
+  .cta-integration-icon {
+    border-radius: 16px;
+
+    gap: 6px;
+  }
+
+  .cta-integration-icon-svg {
+    width: 22px;
+
+    height: 22px;
+  }
+
+  .cta-integration-icon-label {
+    font-size: 9px;
+  }
+
+  .cta-final-icon {
+    width: 158px;
+
+    height: 158px;
+  }
+
+  .cta-final-icon-svg {
+    width: 34px;
+
+    height: 34px;
+  }
+
+  .cta-final-icon-label {
+    font-size: 13px;
+  }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
   .cta-section {
     min-height: 70vh;
 
@@ -676,6 +1150,8 @@
 
   .cta-description {
     font-size: 13px;
+
+    line-height: 1.6;
   }
 
   .cta-tag {
@@ -684,20 +1160,21 @@
     letter-spacing: 0.2em;
   }
 
-  .cta-orb-one {
-    width: 280px;
-    height: 280px;
-
-    right: -130px;
-    top: -70px;
+  .cta-buttons-col {
+    gap: 12px;
   }
 
-  .cta-orb-two {
-    width: 250px;
-    height: 250px;
+  .cta-button-wrap,
+  .cta-button-wrap .btn,
+  .cta-button-secondary {
+    width: 100%;
+    min-width: 0;
+  }
 
-    left: -130px;
-    bottom: -100px;
+  .cta-button-secondary {
+    font-size: 12px;
+
+    padding: 14px 18px;
   }
 
   .cta-button-glow {
@@ -706,10 +1183,24 @@
     filter: blur(14px);
   }
 
-  .cta-button-secondary {
-    font-size: 12px;
+  .cta-orb-one {
+    width: 280px;
 
-    padding: 14px 18px;
+    height: 280px;
+
+    right: -130px;
+
+    top: -70px;
+  }
+
+  .cta-orb-two {
+    width: 250px;
+
+    height: 250px;
+
+    left: -130px;
+
+    bottom: -100px;
   }
 }
 
@@ -719,6 +1210,39 @@
 ========================================================= */
 
 @media (max-width: 360px) {
+  .cta-integration-grid {
+    gap: 10px;
+  }
+
+  .cta-integration-icon {
+    border-radius: 14px;
+  }
+
+  .cta-integration-icon-svg {
+    width: 19px;
+
+    height: 19px;
+  }
+
+  .cta-integration-icon-label {
+    font-size: 8px;
+  }
+
+  .cta-final-icon {
+    width: 145px;
+
+    height: 145px;
+  }
+
+  .cta-final-icon-svg {
+    width: 31px;
+
+    height: 31px;
+  }
+
+  .cta-final-icon-label {
+    font-size: 12px;
+  }
 
   .cta-heading {
     font-size: 21px;
@@ -727,5 +1251,4 @@
   .cta-content-card {
     gap: 20px;
   }
-
 }
