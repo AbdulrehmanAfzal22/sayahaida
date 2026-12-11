@@ -287,9 +287,11 @@
 }
 
 @media (max-width:520px){
+  .tc-root{ padding-left: 12px; padding-right: 12px; }
+  .tc-stage{ gap: 6px; }
   .tc-arrow{ width: 32px; height: 32px; font-size: 12px; }
   .tc-ripple{ width: 32px; height: 32px; margin-top: -16px; margin-left: -16px; }
-  .tc-deck{ max-width: 260px; height: 340px; }
+  .tc-deck{ max-width: 300px; height: 340px; }
   .tc-card{ padding: 20px 18px; border-radius: 26px; }
   .tc-peek{ border-radius: 26px; }
   .tc-heading{ font-size: 24px; margin-bottom: 40px; }

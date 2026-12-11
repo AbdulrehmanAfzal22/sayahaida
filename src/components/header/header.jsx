@@ -65,16 +65,17 @@ function Header() {
     setMenuOpen(false);
   };
 
+  const goToContact = () => {
+    cleanupAnimations();
+    window.location.assign("/contact");
+    setMenuOpen(false);
+  };
+
   const handleNavClick = (id) => {
     if (id === "about") return goToAbout();
     if (id === "features") return goToFeatures();
     if (id === "faq") return goToFAQ();
-    if (id === "contact") {
-      cleanupAnimations();
-      window.location.assign("/contact");
-      setMenuOpen(false);
-      return;
-    }
+    if (id === "contact") return goToContact();
     return scrollToSection(id);
   };
 
@@ -141,7 +142,7 @@ function Header() {
 
           {/* MOBILE GET STARTED */}
           <li className="nh-mobile-only-btn">
-            <GetStartedButton onClick={() => scrollToSection("contact")} />
+            <GetStartedButton onClick={goToContact} />
           </li>
         </ul>
       </LayoutGroup>

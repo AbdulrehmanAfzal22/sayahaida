@@ -166,10 +166,17 @@ function Accreditation() {
         </div>
 
         <div className="acc-dots">
-          {credentials.map((_, i) => (
-            <span
+          {credentials.map((credential, i) => (
+            <button
+              type="button"
               key={i}
               className={`acc-dot ${i === activeIndex ? "is-active" : ""}`}
+              aria-label={`Show ${credential.name}`}
+              aria-pressed={i === activeIndex}
+              onClick={() => {
+                targetProgress.current = i;
+                lockedRef.current = false;
+              }}
             />
           ))}
         </div>

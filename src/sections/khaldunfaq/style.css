@@ -207,7 +207,22 @@
 }
 
 @media (max-width: 720px) {
+  .faq-page aside {
+    margin-left: 0;
+  }
+
   .faq-container {
     grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 48px 20px;
+  }
+
+  .faq-nav {
+    width: 100%;
+  }
+
+  .faq-card {
+    width: 100%;
+    padding: 18px 16px;
   }
 }

@@ -146,10 +146,78 @@
   .story-inner{
     grid-template-columns: 1fr;
   }
+  .story-left{
+    margin-left: 0;
+  }
   .story-visual{
     height: clamp(420px, 90vw, 480px);
     max-width: 420px;
     margin: 0 auto;
+  }
+}
+
+@media (max-width: 600px){
+  .story-root{
+    padding-bottom: 50px;
+  }
+
+  .story-left{
+    align-items: center;
+    text-align: center;
+  }
+
+  .story-badge{
+    align-self: center;
+  }
+
+  .story-heading{
+    text-align: center;
+    font-size: 30px;
+    line-height: 1.15;
+  }
+
+  .story-copy{
+    text-align: left;
+    max-width: 52ch;
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  .story-visual{
+    height: 528px;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+
+  .story-line path{
+    stroke: rgba(201, 147, 47, 0.58);
+    stroke-width: 2;
+    stroke-dasharray: 5 4;
+  }
+
+  .story-card{
+    width: min(220px, calc(100% - 12px));
+    height: 160px;
+    padding: 20px 22px;
+  }
+
+  .story-card-2{
+    top: calc(50% - 80px);
+  }
+
+  .story-card-3{
+    right: 0;
+    bottom: 0;
+  }
+}
+
+@media (max-width: 360px){
+  .story-heading{
+    font-size: 28px;
+  }
+
+  .story-copy{
+    font-size: 15px;
   }
 }
 

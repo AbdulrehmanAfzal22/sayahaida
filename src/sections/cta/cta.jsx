@@ -136,6 +136,7 @@ const TAG_ITEMS = [
     label: "Business Strategy",
     icon: Target,
   },
+ 
 ];
 
 function CTA() {

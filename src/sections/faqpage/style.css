@@ -212,10 +212,16 @@
 
   .faq-side-panel {
     margin-top: 30px;
+    margin-left: 0;
+  }
+
+  .faq-hub-panel {
+    width: 100%;
+    margin: 0;
   }
 
   .faq-hub-stage {
-    width: 360px;
+    width: min(360px, 100%);
   }
 
   .faq-hub-halo {

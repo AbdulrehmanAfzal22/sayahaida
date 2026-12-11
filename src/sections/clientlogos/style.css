@@ -710,6 +710,8 @@ body,
 
   .heroLeft {
     max-width: 100%;
+    width: 100%;
+    margin-left: 0;
 
     text-align: center;
   }
@@ -749,6 +751,8 @@ body,
     max-width: 560px;
 
     height: 400px;
+
+    flex: 0 0 auto;
 
     margin: 20px auto 0;
   }

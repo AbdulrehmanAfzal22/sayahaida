@@ -280,6 +280,22 @@
   }
 
   .footer-logo-mark {
-    height: 96px;
+    height: 66px;
+    width: min(270px, 100%);
+    max-width: 100%;
+    margin: 0;
+    object-fit: cover;
+    object-position: center;
+    transform: translateX(-8px);
+  }
+
+  .footer-brand-row {
+    justify-content: center;
+    margin-bottom: 12px;
+  }
+
+  .footer-desc {
+    margin-top: 0;
+    max-width: 100%;
   }
 }

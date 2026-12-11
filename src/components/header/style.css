@@ -109,12 +109,17 @@
   cursor: pointer;
   padding: 8px 18px;
   border-radius: 999px;
-  transition: color 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .nh-nav-links li a:hover,
-.nh-nav-links li button:hover{
-  color: var(--nh-white);
+.nh-nav-links li button:hover,
+.nh-nav-links li a:focus-visible,
+.nh-nav-links li button:focus-visible{
+  color: #b7f0dc;
+  background-color: rgba(74, 150, 131, 0.22);
+  box-shadow: inset 0 0 0 1px rgba(125, 210, 183, 0.24);
+  outline: none;
 }
 
 .nh-nav-links li.active a,
@@ -128,10 +133,9 @@
   inset: 0;
   z-index: 1;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid var(--color-border-purple-soft);
+  background: rgba(60, 131, 114, 0.38);
+  border: 1px solid rgba(125, 210, 183, 0.42);
 }
-
 
 /* ===== Desktop / Mobile Buttons ===== */
 
@@ -191,8 +195,16 @@
   }
 
   .nh-logo-img{
-    height: 42px;
-    max-width: 150px;
+    width: 160px;
+    height: 40px;
+    max-width: 160px;
+    margin-left: 0;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .nh-logo{
+    flex: 0 0 auto;
   }
 
   .nh-header.nh-header-hidden{
@@ -269,11 +281,23 @@
     font-weight: 600;
   }
 
+  .nh-header .nh-nav-links.open li:not(.nh-mobile-only-btn) button:hover,
+  .nh-header .nh-nav-links.open li:not(.nh-mobile-only-btn) button:focus-visible,
+  .nh-header .nh-nav-links.open li:not(.nh-mobile-only-btn) button:active{
+    color: #b7f0dc;
+    background-color: rgba(74, 150, 131, 0.28);
+    box-shadow: inset 0 0 0 1px rgba(125, 210, 183, 0.3);
+  }
+
   .nh-mobile-only-btn{
     display: flex;
     justify-content: center;
     width: 100%;
     padding: 14px 20px 4px;
+  }
+
+  .nh-header .nh-nav-links.open .nh-mobile-only-btn .btn-get-started{
+    background: linear-gradient(135deg, var(--color-header-cta-hover), var(--color-header-cta-hover-dark));
   }
 }
 
@@ -284,7 +308,8 @@
   }
 
   .nh-logo-img{
+    width: 145px;
     height: 36px;
-    max-width: 125px;
+    max-width: 145px;
   }
 }

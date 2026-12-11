@@ -187,18 +187,26 @@
   .stackTextCol { max-width: 100%; min-height: 220px; text-align: center; }
   .slideText { align-items: center; }
   .slideBadge { margin-left: auto; margin-right: auto; }
-  .stackMediaCol { max-width: 100%; width: 100%; height: 300px; }
+  .stackMediaCol { max-width: 100%; width: 100%; height: 300px; flex: 0 0 auto; }
   .slideTitle { font-size: 36px; }
   .slideDesc { font-size: 17px; }
 }
 
 @media (max-width: 767px) {
-  .header1 { margin-bottom: 28px; padding: 0 16px 0 24px; }
+  .servicesPinWrapper .section { padding-top: 84px; }
+  .header1 { margin-bottom: 28px; padding: 0 16px; text-align: center; }
 
   .title { font-size: 28px; }
-  .subtitle { font-size: 14px; }
+  .subtitle {
+    font-size: 14px;
+    max-width: 560px;
+    margin: 0 auto;
+    padding-left: 0;
+    border-left: 0;
+    text-align: center;
+  }
 
-  .stackMediaCol { height: 220px; }
+  .stackMediaCol { height: 220px; flex: 0 0 auto; }
   .mediaCard { border-radius: 18px; }
   .slideTitle { font-size: 28px; }
   .slideDesc { font-size: 16px; line-height: 1.6; }

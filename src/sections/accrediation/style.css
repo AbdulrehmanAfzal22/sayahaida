@@ -233,28 +233,60 @@
    small-big-small arrangement at rest, not just mid-scroll. */
 
 
+.acc-dots{
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+}
+
 .acc-dot{
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.acc-dot::before{
+  content: "";
   width: 8px;
   height: 8px;
   border-radius: 50%;
   background: var(--color-border-medium);
-  transition: background 0.4s ease, transform 0.4s ease;
+  transition: background 0.25s ease, transform 0.25s ease;
 }
 
-.acc-dot.is-active{
+.acc-dot.is-active::before{
   background: var(--color-primary);
-  transform: scale(1.3);
+  transform: scale(1.35);
+}
+
+.acc-dot:focus-visible{
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
 }
 
 @media (max-width: 860px){
-  .acc-root{ padding: 8vw 6vw 0; }
+  .acc-root{ margin-top: 0; padding: 8vw 6vw 0; }
+  .acc-card-stage{ margin-left: auto; margin-right: auto; }
   .acc-bg-number{ left: 3%; opacity: 0.05; }
 }
 
 @media (max-width: 480px){
-  .acc-root{ padding: 12vw 5vw 0; }
+  .acc-root{ margin-top: 0; padding: 64px 16px 32px; }
+  .acc-header-group{ margin-top: 0; }
+  .acc-stage-wrap{ height: auto; margin-top: 24px; overflow: visible; }
   .acc-heading{ font-size: 22px; }
-  .acc-card-stage{ width: 84vw; height: 56vh; }
+  .acc-card-stage{ width: min(360px, 100%); height: clamp(360px, 56svh, 450px); margin: 0 auto; }
   .acc-card{ padding: 16px 18px 20px; }
+  .acc-dots{ margin-top: 14px; }
   .acc-bg-number{ font-size: clamp(90px, 30vw, 160px); left: 2%; }
 }
